@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apostila de Plantão Veterinário — Cães e Gatos</title>
+<style>
+  :root {
+    --navy: #13233C;
+    --navy-light: #1E3352;
+    --blue-accent: #2563EB;
+    --amber-accent: #D97706;
+    --amber-light: #E5A93C;
+    --bg-cream: #FAF8F4;
+    --card-bg: #FFFFFF;
+    --border-subtle: #D8E0EA;
+    --text-main: #1E293B;
+    --text-muted: #475569;
+    --red-alert: #B91C1C;
+    --red-border: #DC2626;
+    --red-tint: #FEF2F2;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-cream);
+    font-size: 13px;
+    line-height: 1.44;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 16px;
+    background: var(--navy);
+    border-bottom: 2px solid var(--amber-accent);
+    box-shadow: 0 2px 8px rgba(19, 35, 60, 0.18);
+  }
+  .tab {
+    text-decoration: none;
+    color: #E2E8F0;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 5px 11px;
+    border-radius: 3px;
+    border: 1px solid #334155;
+    background: var(--navy-light);
+  }
+  .tab.tab-green {
+    background: #1B365D;
+    border-color: #2B4C7E;
+  }
+  .tab-print {
+    margin-left: auto;
+    background: var(--amber-accent);
+    color: #FFFFFF;
+    border-color: var(--amber-accent);
+    cursor: pointer;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 16px auto;
+    padding: 0 14px 28px;
+  }
+
+  .sheet {
+    background: transparent;
+    padding: 8px 4px 18px;
+    margin-bottom: 18px;
+  }
+
+  .sec-header-wrap {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Guia de Antibioticoterapia Navy Section Banner */
+  .banner-title {
+    background: var(--navy);
+    border-radius: 3px;
+    padding: 11px 16px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--amber-accent);
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .banner-kicker {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber-light);
+    margin-bottom: 3px;
+  }
+  .banner-title h2 {
+    margin: 0;
+    font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  /* Clinical Navy Card Header Bar */
+  .sub-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    background: var(--navy);
+    padding: 6px 11px;
+    margin: 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .sub-pill span {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: 0.02em;
+  }
+  .accent-dot {
+    color: var(--amber-light);
+    font-size: 9px;
+    line-height: 1;
+  }
+
+  .card-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: start;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .card-row-single {
+    grid-template-columns: 1fr;
+  }
+  .card-row-wide {
+    margin-bottom: 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Crisp White Clinical Cards */
+  .card, .card-pink, .card-green {
+    border: 1px solid var(--border-subtle);
+    border-radius: 3px;
+    padding: 0;
+    background: var(--card-bg);
+    overflow: hidden;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .card-body {
+    padding: 8px 11px 10px;
+  }
+
+  /* Keep Red Review Highlight (Guia Alert Style) */
+  .card-review-red {
+    border: 1.5px solid var(--red-border) !important;
+    background: var(--red-tint) !important;
+    border-radius: 3px;
+  }
+  .card-review-red .sub-pill {
+    background: var(--red-alert) !important;
+  }
+  .card-review-red .sub-pill span {
+    color: #FFFFFF !important;
+  }
+  .card-review-red .accent-dot {
+    color: #FECACA !important;
+  }
+  .card-review-red .card-body ul li::before {
+    color: var(--red-border);
+  }
+
+  .card-body p { margin: 3px 0; color: var(--text-main); }
+  .card-body ul, .card-body ol {
+    margin: 4px 0 4px 2px;
+    padding-left: 14px;
+    list-style: none;
+  }
+  .card-body ul li {
+    position: relative;
+    margin-bottom: 3.5px;
+    color: var(--text-main);
+    padding-left: 10px;
+  }
+  .card-body ul li::before {
+    content: "●";
+    color: var(--blue-accent);
+    font-size: 7.5px;
+    position: absolute;
+    left: -3px;
+    top: 2.5px;
+  }
+  .card-body ol {
+    list-style: decimal;
+    padding-left: 18px;
+  }
+  .card-body ol li {
+    margin-bottom: 3.5px;
+    color: var(--text-main);
+  }
+  .card-body strong { color: var(--navy); }
+
+  .sub-h4 {
+    margin: 8px 0 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--navy);
+    border-left: 3px solid var(--amber-accent);
+    padding-left: 7px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  code {
+    background: #EFF6FF;
+    color: #1E3A8A;
+    border: 1px solid #DBEAFE;
+    padding: 1px 4px;
+    border-radius: 2px;
+    font-size: 11.5px;
+  }
+
+  .sub-li { margin-left: 18px !important; }
+  .highlight-large {
+    font-size: 15px !important;
+    line-height: 1.48 !important;
+    color: var(--navy) !important;
+    background: #EFF6FF;
+    border-left: 3px solid var(--blue-accent);
+    padding: 3px 8px !important;
+    margin: 8px 0 4px -10px !important;
+    border-radius: 2px;
+  }
+  .card-body ul li.highlight-large::before {
+    content: none !important;
+    display: none !important;
+  }
+  .inline-hl-red {
+    background: #FECACA;
+    color: #7F1D1D;
+    padding: 0 3px;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+  .highlight-red {
+    background: var(--red-tint) !important;
+    color: #7F1D1D !important;
+    padding: 4px 7px !important;
+    border-radius: 2px;
+    border-left: 3.5px solid var(--red-border);
+  }
+
+  .note-box {
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--blue-accent);
+    border-radius: 2px;
+    padding: 8px 11px;
+    margin: 6px 0 10px;
+    color: var(--text-main);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4px 0;
+    font-size: 11.5px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+  }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  th {
+    background: var(--navy);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: left;
+    padding: 6px 8px;
+    border: 1px solid var(--navy-light);
+  }
+  td {
+    padding: 5px 8px;
+    border: none;
+    border-bottom: 1px solid #E2E8F0;
+    color: var(--text-main);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) {
+    background: #F8FAFC;
+  }
+
+  /* Mind Map in Guia Navy & Amber Style */
+  .mindmap-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 4px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .mm-center-pink, .mm-center-green {
+    align-self: center;
+    text-align: center;
+    background: var(--navy);
+    border: 1px solid var(--navy-light);
+    border-bottom: 3px solid var(--amber-accent);
+    border-radius: 3px;
+    padding: 9px 28px;
+  }
+  .mm-title-pink, .mm-title-green {
+    font-size: 16px;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 0.03em;
+  }
+  .mm-center-pink p, .mm-center-green p { margin: 2px 0 0; font-size: 11px; color: var(--amber-light); }
+  .mm-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: start;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .mm-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    align-items: start;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .mm-node, .mm-pink, .mm-green {
+    border: 1px solid var(--border-subtle);
+    border-radius: 3px;
+    padding: 0;
+    background: #FFFFFF;
+    overflow: hidden;
+    height: auto;
+  }
+  .mm-node ul { margin: 6px 10px 8px 6px; padding-left: 14px; list-style: none; }
+  .mm-node li { position: relative; margin: 3px 0; padding-left: 10px; color: var(--text-main); }
+  .mm-node li::before {
+    content: "●";
+    color: var(--blue-accent);
+    font-size: 7.5px;
+    position: absolute;
+    left: -3px;
+    top: 2.5px;
+  }
+  .mm-node p { margin: 6px 11px 9px; color: var(--text-main); }
+  .merged-subsec {
+    margin-top: 16px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .sub-section-bar {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-left: 4px solid var(--amber-accent);
+    border-radius: 3px;
+    padding: 7px 14px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .mm-divider {
+    height: 1.5px;
+    background: var(--border-subtle);
+    margin: 4px 0;
+  }
+
+  @media (max-width: 760px) {
+    .card-row, .mm-row, .mm-row-3 { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 10mm 11mm 13mm 11mm;
+      background: #FAF8F4;
+      @bottom-right {
+        content: counter(page);
+        font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+        font-size: 8.5px;
+        color: #64748B;
+      }
+      @bottom-left {
+        content: "Apostila de Plantão Veterinário";
+        font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+        font-size: 8px;
+        color: #94A3B8;
+      }
+    }
+    body {
+      background-color: #FAF8F4;
+      background-image: none;
+      font-size: 10.2px;
+      line-height: 1.38;
+    }
+    .highlight-large { font-size: 13px !important; line-height: 1.42 !important; }
+    .top-nav { display: none !important; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    .sheet { border: none; padding: 0; margin: 0; }
+    .banner-title { padding: 9px 14px; margin-bottom: 10px; }
+    .banner-title h2 { font-size: 17px; }
+    .sub-pill span { font-size: 10px; }
+    .page-break { page-break-before: always; break-before: page; }
+    .card-row, .card-row-wide, .card, .sec-header-wrap, .mindmap-grid {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a class="tab" href="#sec-caes">1. Cães</a>
+    <a class="tab tab-green" href="#sec-gatos">2. Gatos</a>
+    <a class="tab" href="#sec-doencas-comuns">3. Doenças Comuns</a>
+    <a class="tab tab-green" href="#sec-comuns">4. Emergências Comuns</a>
+    <a class="tab" href="#sec-farmacos">5. Fármacos &amp; Doses</a>
+    <a class="tab tab-green" href="#sec-chat-anestesia">6. Anestesia &amp; Vent.</a>
+    <a class="tab" href="#sec-chat-estagio">7. Info Extras</a>
+    <button class="tab tab-print" onclick="window.print()">Imprimir / Salvar PDF</button>
+  </nav>
+
+  <main class="container">
+    
+            <section id="sec-caes" class="sheet">
+              <div class="sec-header-wrap">
+                <div class="banner-title"><div class="banner-kicker">GUIA PRÁTICO · PLANTÃO VETERINÁRIO</div><h2>1. Cães</h2></div>
+                <div class="intro-text"><div class='note-box'><strong>Sempre antes de ATB e AINE/AIE realizar Hemograma, FR e FH. Associar com solicitação de USG e RX Tórax/Abdominal se necessário.</strong></div></div>
+                <div class="card-row">
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.1 Vômito Agudo (Paciente Estável)</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Cão adulto com vômito recente, estável, sem evidência de obstrução, corpo estranho, perfuração, GDV, intoxicação ou doença sistêmica descompensada.</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Opção 1 — Maropitant (Cerenia 10 mg/mL):</strong> 1 mg/kg (0,1 mL/kg) SC a cada 24h (1 dose e reavaliar em 24h; até 5 dias se necessário). <em>VO (se comprimido disponível): 2 mg/kg VO a cada 24h por até 5 dias.</em></li>
+<li><strong>Opção 2 — Ondansetrona (4 ou 8 mg comp.; 2 mg/mL inj.):</strong> 0,1–0,5 mg/kg VO a cada 8–12h (ou IV lento hospitalar).</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.2 Piodermite Superficial</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Lesões cutâneas superficiais com citologia compatível (sem nódulos, trajetos drenantes ou sinais sistêmicos). Pesquisar pulgas, alergia, parasitas e endocrinopatias.</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Opção 1 (Tópico) — Xampu veterinário com Clorexidina 2–4%:</strong> aplicar 2–3×/semana respeitando o tempo de contato de bula; revisar em 7–14 dias.</li>
+<li><strong>Opção 2 (Tópico) — Clorexidina spray, mousse ou lenço:</strong> 1–2×/dia nas lesões quando o banho não for viável.</li>
+<li><strong>Opção 3 (Reserva tópica localizada) — Mupirocina 2% pomada:</strong> camada fina a cada 12h por 7–10 dias (lesões localizadas com justificativa microbiológica; não usar como rotina ou em áreas extensas).</li>
+<li><strong>Sistêmico (só se o tópico não bastar — extensão, profundidade ou falha):</strong></li>
+<li class='sub-li'><strong>Amoxicilina + Clavulanato:</strong> 12,5–25 mg/kg VO a cada 12h (calculado pela soma amoxicilina + clavulanato conforme bula veterinária).</li>
+<li><strong>Adjuvantes em consultório / casa (conforme quadro):</strong> AIE (avaliar uso prévio; Prednisolona SID 5 dias se indicado) e colar elizabetano.</li>
+<li><strong>Observações:</strong> Cultura e antibiograma obrigatórios em recidiva, uso prévio de ATB ou presença de bastonetes na citologia. Fluoroquinolonas e cefalosporinas de 3ª geração só guiadas por cultura.</li>
+</ul></div>
+            </div>
+            </div>
+              </div>
+              <div class="card-row">
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.3 Otite Externa</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Prurido, secreção ou eritema auricular avaliados por <strong>otoscopia (tímpano íntegro)</strong> e <strong>citologia</strong> (cocos, bastonetes, leveduras).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Opção 1 — Oto Clean Up:</strong> 2 gotas em cada ouvido a cada 12h por 7 dias. Instilar produto no ouvido, massagear e remover cerúmen com ajuda de uma gaze.</li>
+<li><strong>Opção 2 — Otocalm:</strong> gotas/intervalo/duração exclusivos da bula. Somente usar Otocalm após limpeza com ceruminolítico.</li>
+<li><strong>Controle geral (protocolo de consultório):</strong> aplicação de ATB, AINE e analgésico em consultório se dor intensa; prescrição mínima de 21 dias quando indicado; Nexgard Spectra.</li>
+<li><strong>Observações:</strong> Suspender e reavaliar imediatamente se inclinação de cabeça, ataxia, piora da dor ou alteração auditiva. Retorno em 7 dias para otoscopia/citologia.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-review-red">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.4 Tosse Infecciosa (Complexo Respiratório Infeccioso Canino)</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Tosse aguda com suspeita de componente bacteriano e sinais que justifiquem antibiótico (excluir pneumonia e cardiopatia). <strong>Solicitar sempre Radiografia de Tórax antes de realizar Antibioticoterapia.</strong> Tosse leve isolada em cão ativo nem sempre requer ATB.</li>
+<li><strong>Terapêutica (Se o padrão pulmonar for alveolar):</strong></li>
+<li><strong>Opção 1 — Amoxicilina + Clavulanato:</strong> 12,5–25 mg/kg VO (Agemoxi) a cada 12h por 7–10 dias (considerar apenas se pneumonia ou evidência clínica de infecção bacteriana; não cobre <em>Mycoplasma</em>).</li>
+<li><strong>Observações:</strong> Reavaliar em 48–72h; evitar contato com outros cães.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row">
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.5 Cistite Bacteriana Esporádica</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Disúria/polaciúria com evidência de infecção bacteriana, <strong>sem</strong> febre, dor renal, sepse, prostatite ou obstrução. Coletar urina (cistocentese) para cultura antes da 1ª dose quando possível.</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Opção 1 — Amoxicilina:</strong> 15 mg/kg VO a cada 12h (faixa 11–15 mg/kg q8–12h) por 3–5 dias.</li>
+<li><strong>Opção 2 — Amoxicilina + Clavulanato:</strong> 12,5–25 mg/kg VO (Agemoxi) a cada 12h por 3–5 dias (usar quando antibiograma indicar).</li>
+<li><strong>Observações:</strong> Bacteriúria subclínica não deve ser tratada. Reavaliar em 3–5 dias; sem melhora em 7 dias → investigar cálculo, tumor ou anomalia anatômica.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.6 Dor Inflamatória e Pós-Operatório (Alta)</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Cão hidratado, hemodinamicamente estável, se alimentando e sem contraindicação a AINE.</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Opção 1 — Meloxicam:</strong> 0,2 mg/kg VO no 1º dia, depois 0,1 mg/kg VO a cada 24h (máx. 5 dias sem reavaliação; conferir se já recebeu dose perioperatória para não repetir ataque) <em>(0,1 mg/kg/dia em caso de felinos)</em>.</li>
+<li><strong>Opção 2 — Prednisolona:</strong> 0,5–1 mg/kg a cada 24 horas durante 5 dias <em>(corticoide — não associar com AINE)</em>.</li>
+<li><strong>Adjuvante multimodal — Dipirona:</strong> 25 mg/kg VO a cada 8h durante 7 dias.</li>
+<li><strong>Adjuvante multimodal — Cloridrato de Tramadol 100 mg/mL:</strong> 1 gota/kg a cada 12 horas; retirar medicamento um dia antes que dipirona.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row">
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.7 Giardíase Sintomática</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Diarreia com testes compatíveis (coproparasitológico 3 amostras em dias intercalados / teste Giardia).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Opção 1 — Fenbendazol (Panacur 10% = 100 mg/mL):</strong> 50 mg/kg (0,5 mL/kg) VO a cada 24h por 5 dias (ou vermifugação por 3 dias seguidos conforme protocolo).</li>
+<li><strong>Opção 2 — Febantel + Pirantel + Praziquantel:</strong> posologia da bula comercial, VO a cada 24h por 3 dias consecutivos (não usar em gestantes por causa do febantel).</li>
+<li><strong>Observações:</strong> Associar probiótico e suporte conforme necessidade.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.8 Erliquiose Canina</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Quadro clínico compatível + hemograma/PCR/4Dx (não interpretar sorologia isolada como doença ativa; investigar coinfecção com <em>Babesia</em>).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Opção 1 — Doxiciclina:</strong> 10 mg/kg VO a cada 24h por 28 dias (ou 5 mg/kg VO a cada 12h por 28–30 dias).</li>
+<li><strong>Observações:</strong> Realizar um novo teste após 28 dias de tratamento. Monitorar hemograma 1×/semana (ou 7–14 dias) e avaliar necessidade de transfusão.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row">
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.9 Babesiose Canina</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Hemoparasitose confirmada/suspeita por <em>Babesia</em> (anemia hemolítica, trombocitopenia; avaliar 4Dx/PCR e hemogramas semanais).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Imidocarb (Imizol):</strong> 5 mg/kg SC dose única, repetir após 14 dias. <strong>Aplicar Atropina 0,044 mg/kg SC 10–15 minutos antes</strong> do Imizol.</li>
+<li><strong>Doxiciclina:</strong> 5–10 mg/kg VO a cada 12h por 28 dias iniciais.</li>
+<li><strong>Suporte:</strong> antieméticos, protetor gástrico, analgésicos e transfusão sanguínea se queda importante de hematócrito.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.10 Leptospirose</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Suspeita fundamentada ou confirmação; avaliar função renal, hepática e pulmonar. Paciente instável exige internação.</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Fase aguda (não tolera VO — hospitalar):</strong></li>
+<li class='sub-li'><strong>Ampicilina:</strong> 20 mg/kg IV a cada 6–8h (aumentar intervalo em azotemia/LRA).</li>
+<li><strong>Fase oral (assim que tolerar VO / após estabilização):</strong></li>
+<li class='sub-li'><strong>Doxiciclina:</strong> 5 mg/kg VO a cada 12h por <strong>14 dias</strong> (obrigatório completar os 14 dias para eliminar o estado de portador renal; não converter para SID).</li>
+<li><strong>Observações:</strong> Monitorar diurese, eletrólitos, função renal/hepática e respiração. Zoonose: usar EPIs e biossegurança ao manipular urina.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row">
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.11 Hipotireoidismo Confirmado</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Diagnóstico clínico + hormonal confirmado (T4 baixo em doença não tireoidiana não justifica reposição).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Levotiroxina Sódica:</strong> 0,02 mg/kg (= <strong>20 mcg/kg</strong>) VO a cada 12h, preferencialmente em jejum de modo consistente (em obesos, calcular pelo <strong>peso magro estimado</strong>). Tratamento contínuo.</li>
+<li><strong>Observações:</strong> <strong>Alerta de unidade:</strong> não confundir mg com mcg (0,02 mg/kg = 20 mcg/kg). Reavaliar T4 em ~4 semanas (horário pós-dose documentado) e sempre após troca de marca/produto. Taquicardia, agitação, polifagia e perda de peso indicam excesso.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.12 Ansiedade de Separação</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Diagnóstico comportamental após exclusão de dor/doença; sempre associado a plano de modificação comportamental.</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Opção 1 (Base) — Fluoxetina:</strong> 1 mg/kg VO a cada 24h (referência usual 1–2 mg/kg/dia). Revisão de tolerância em 7–14 dias e eficácia em 4–8 semanas.</li>
+<li><strong>Opção 2 (Base) — Clomipramina:</strong> 1 mg/kg VO a cada 12h (titular conforme resposta em 4–8 semanas; cautela em cardiopatia, glaucoma, retenção urinária e epilepsia).</li>
+<li><strong>Opção 3 (Adjuvante situacional) — Trazodona:</strong> 2–5 mg/kg VO 1–2h antes das ausências difíceis (não fracionar liberação prolongada).</li>
+<li><strong>Opção 4 (Adjuvante situacional) — Gabapentina:</strong> 10–20 mg/kg VO ~2h antes do evento (sem xilitol).</li>
+<li><strong>Observações:</strong> <strong>Nunca</strong> associar fluoxetina + clomipramina (risco de síndrome serotoninérgica; respeitar intervalo de troca). Evitar associação com selegilina/IMAO ou tramadol sem planejamento especializado.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row">
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.13 Cinomose</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Quadro compatível (sinais respiratórios, gastroentéricos e/ou neurológicos); confirmar por sorologia/PCR (sangue/urina) e internar mínimo 48h se possível.</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Fluidoterapia contínua:</strong> Ringer Lactato.</li>
+<li><strong>Protetor gástrico:</strong> Omeprazol 1 mg/kg SID.</li>
+<li><strong>Analgésico/Antitérmico:</strong> Dipirona 25 mg/kg BID.</li>
+<li><strong>Antiemético:</strong> Emedron 0,05 mL/kg <strong>OU</strong> Cerênia 0,1 mL/kg (se vômito intenso).</li>
+<li><strong>Antibioticoterapia:</strong> Trissulfim 0,05 mL/kg SC SID ou BID (gastroentéricos/neurológicos); Doxiciclina e/ou Agemoxi 0,1 mL/kg (sintomas respiratórios).</li>
+<li><strong>Se convulsão:</strong> Diazepam 0,5–1 mg/kg IV, IN e intrarretal.</li>
+<li><strong>Nutracêuticos:</strong> Glicopan Gold, Albumina (se hipoalbuminemia), Vitamina B12 (se diarreia), Vitaminas C, E e A, Cobavital 2–4 mg/animal BID.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.14 Parvovirose / Coronavirose</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Gastroenterite viral aguda (teste rápido, hemograma a cada 2 dias, perfil, hemogasometria, US).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Internação:</strong> Reposição hidroeletrolítica; passagem de sonda nasogástrica se indicado.</li>
+<li><strong>Antieméticos:</strong> Cerênia, Plasil, Emedron, Bromoprida.</li>
+<li><strong>Protetor gástrico:</strong> Cimetidina, Omeprazol, Sucralfato.</li>
+<li><strong>Antibióticos:</strong> Trissulfin, Ceftriaxona, Landic (metronidazol).</li>
+<li><strong>Estimulante de apetite:</strong> Cobavital e Mirtz.</li>
+<li><strong>Se leucopenia:</strong> Filgrastim (repetir hemograma diariamente após aplicação para suspender quando normalizar).</li>
+</ul></div>
+            </div>
+            </div><div class="card-row">
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.15 GDV (Dilatação-Vólvulo Gástrica)</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Distensão abdominal aguda, tentativas improdutivas de vômito e choque. Exige estabilização rápida, descompressão e cirurgia (gastropexia) urgentes.</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Fluidoterapia:</strong> Cristaloide balanceado (bolus de choque 15 mL/kg IV em 15–30 min, reavaliar).</li>
+<li><strong>Opção 1 (Analgesia) — Metadona:</strong> 0,2 mg/kg IM (0,02 mL/kg de 10 mg/mL) <strong>OU</strong> 0,1–0,3 mg/kg IV lento se choque/perfusão ruim.</li>
+<li><strong>Opção 2 — Fentanil:</strong> bolus 2–5 mcg/kg IV seguido de CRI 2–5 mcg/kg/h IV (titulável; monitorar bradicardia e ventilação).</li>
+<li><strong>Opção 3 — Morfina:</strong> 0,3–0,5 mg/kg IM a cada 4h (evitar bolus IV rápido; pode causar náusea/vômito).</li>
+<li><strong>Adjuvante hospitalar — Lidocaína (sem vasoconstritor):</strong> bolus 2 mg/kg IV na admissão + infusão 50 mcg/kg/min por 24h (protocolo para arritmias/suporte; não substitui opioide).</li>
+<li><strong>Observações:</strong> Monitorar ECG, pressão, lactato e eletrólitos; não tratar taquicardia sinusal com antiarrítmico. Buprenorfina dificulta resgate com agonista pleno.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.16 Vaginite</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Secreção vaginal; fazer citologia vaginal e US abdominal (descartar piometra).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Antibiótico:</strong></li>
+<li class='sub-li'><strong>Opção 1 — Amoxicilina:</strong> 15 mg/kg VO a cada 12h (faixa 11–15 mg/kg q8–12h) por 3–5 dias.</li>
+<li class='sub-li'><strong>Opção 2 — Amoxicilina + Clavulanato:</strong> 12,5–25 mg/kg VO (Agemoxi CL) a cada 12h por 3–5 dias (usar quando antibiograma indicar).</li>
+<li><strong>Anti-inflamatório:</strong></li>
+<li class='sub-li'><strong>Opção 1 — Meloxicam:</strong> 0,2 mg/kg VO no 1º dia, depois 0,1 mg/kg VO a cada 24h (máx. 5 dias sem reavaliação; conferir se já recebeu dose perioperatória para não repetir ataque) <em>(0,1 mg/kg/dia em caso de felinos)</em>.</li>
+<li class='sub-li'><strong>Opção 2 — Prednisolona:</strong> 0,5–1 mg/kg a cada 24 horas durante 5 dias <em>(corticoide — não associar com AINE)</em>.</li>
+<li><strong>Analgésico — Dipirona:</strong> 25 mg/kg VO a cada 8h durante 7 dias.</li>
+<li><strong>Prescrição:</strong></li>
+<li><strong>Tratamento tópico:</strong> Flagyl Vaginal, Flogo Rosa.</li>
+<li>Avaliar castração (se não castrada) e vulvoplastia.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row">
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.17 Pseudociese / Mastite</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Produção láctea / inflamação mamária fora de gestação (US para descartar piometra/retenção fetal).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Antibiótico:</strong></li>
+<li class='sub-li'><strong>Opção 1 — Amoxicilina:</strong> 15 mg/kg VO a cada 12h (faixa 11–15 mg/kg q8–12h) por 3–5 dias.</li>
+<li class='sub-li'><strong>Opção 2 — Amoxicilina + Clavulanato:</strong> 12,5–25 mg/kg VO (Agemoxi CL) a cada 12h por 3–5 dias (usar quando antibiograma indicar).</li>
+<li><strong>Anti-inflamatório:</strong></li>
+<li class='sub-li'><strong>Opção 1 — Meloxicam:</strong> 0,2 mg/kg VO no 1º dia, depois 0,1 mg/kg VO a cada 24h (máx. 5 dias sem reavaliação; conferir se já recebeu dose perioperatória para não repetir ataque) <em>(0,1 mg/kg/dia em caso de felinos)</em>.</li>
+<li class='sub-li'><strong>Opção 2 — Prednisolona:</strong> 0,5–1 mg/kg a cada 24 horas durante 5 dias <em>(corticoide — não associar com AINE)</em>.</li>
+<li><strong>Analgésico — Dipirona:</strong> 25 mg/kg VO a cada 8h durante 7 dias.</li>
+<li><strong>Prescrição:</strong> Sec Lac BID por 7 dias iniciais; se mastite: Agemoxi + Meloxicam <em>(0,1 mg/kg/dia em caso de felinos)</em>. Colar elizabetano/roupa cirúrgica; indicar castração.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-review-red">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.18 Eclâmpsia (Hipocalcemia Puerperal)</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Fêmea pós-parto (até ~1 semana) com tremores musculares, inquietação, hipertermia, salivação, taquipneia/dispneia e cálcio sérico &lt; 7 mg/dL (fazer US para descartar retenção fetal/placenta).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Internação:</strong> Gluconato de Cálcio 10% na dose de <strong>0,5–1 mL/kg</strong> (ou mg/kg conforme protocolo do serviço) IV lento em 1 hora (monitorar ECG/FC).</li>
+<li>Antitérmico e anticonvulsivantes se necessário.</li>
+<li><strong>Alta:</strong> Suplemento de cálcio oral (ex. Cal D mix) + alimentação de boa qualidade.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row card-row-single">
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>1.19 Fístula Perianal</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Lesões/trajetos fistulosos perianais.</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Antibiótico:</strong></li>
+<li class='sub-li'><strong>Opção 1 — Amoxicilina:</strong> 15 mg/kg VO a cada 12h (faixa 11–15 mg/kg q8–12h) por 3–5 dias.</li>
+<li class='sub-li'><strong>Opção 2 — Amoxicilina + Clavulanato:</strong> 12,5–25 mg/kg VO (Agemoxi CL) a cada 12h por 3–5 dias (usar quando antibiograma indicar).</li>
+<li><strong>Anti-inflamatório:</strong></li>
+<li class='sub-li'><strong>Opção 1 — Meloxicam:</strong> 0,2 mg/kg VO no 1º dia, depois 0,1 mg/kg VO a cada 24h (máx. 5 dias sem reavaliação; conferir se já recebeu dose perioperatória para não repetir ataque) <em>(0,1 mg/kg/dia em caso de felinos)</em>.</li>
+<li class='sub-li'><strong>Opção 2 — Prednisolona:</strong> 0,5–1 mg/kg a cada 24 horas durante 5 dias <em>(corticoide — não associar com AINE)</em>.</li>
+<li><strong>Analgésico:</strong></li>
+<li class='sub-li'><strong>Opção 1 — Dipirona:</strong> 25 mg/kg VO a cada 12h durante 7 dias.</li>
+<li class='sub-li'><strong>Associação Analgésica — Cloridrato de Tramadol 100 mg/mL:</strong> 1 gota/kg a cada 12 horas durante 7 dias.</li>
+<li><strong>Tricotomia, limpeza e curativo:</strong> Clorexidina e pomada com sulfato de neomicina e bacitracina zíncica + colar elizabetano obrigatório.</li>
+</ul></div>
+            </div>
+            </div>
+            </section>
+            
+            <section id="sec-gatos" class="sheet page-break">
+              <div class="sec-header-wrap">
+                <div class="banner-title"><div class="banner-kicker">GUIA PRÁTICO · PLANTÃO VETERINÁRIO</div><h2>2. Gatos</h2></div>
+                <div class="intro-text"><div class='note-box'><strong>Sempre antes de ATB e AINE/AIE realizar Hemograma, FR e FH. Associar com solicitação de USG e RX Tórax/Abdominal se necessário.</strong></div></div>
+                <div class="card-row-wide">
+            <div class="card card-pink card-wide">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.0 Particularidades Terapêuticas e Drogas Proibidas em Felinos</span></div>
+              <div class="card-body"><ul>
+<li><strong>Substâncias PROIBIDAS em gatos:</strong></li>
+<li><strong>Paracetamol / Acetaminofeno, Ibuprofeno, Naproxeno, Fenilbutazona, Ácido Mefenâmico</strong> (risco grave de metemoglobinemia/hemólise/nefrotoxicidade).</li>
+<li><strong>Permetrina</strong> (produtos caninos — inclusive contato com cão recém-tratado!).</li>
+<li><strong>Azatioprina</strong> (alta mielotoxicidade).</li>
+<li><strong>Estreptomicina</strong> (nefrotoxicidade, ototoxicidade irreversível, bloqueio neuromuscular).</li>
+<li><strong>Diazepam oral contínuo</strong> (risco de necrose hepática idiossincrática; não proíbe IV em emergência).</li>
+<li><strong>Enemas com fosfato de sódio</strong> (hipernatremia, hiperfosfatemia e hipocalcemia grave em ~30 min — usar lactulose, vaselina, glicerina, ominilax ou solução supersaturada de açúcar).</li>
+<li><strong>Fenol, Metenamina, Benzocaína, Cloreto de Benzalcônio, Benzoato de Benzila, Propilenoglicol, Álcool Benzílico.</strong></li>
+<li><strong>Budesonida</strong> (altamente diabetogênica) e <strong>Acetato de Metilprednisolona (Depo)</strong> (evitar pelo risco de diabetes/efeitos prolongados).</li>
+<li><strong>Regras de ouro em felinos:</strong></li>
+<li><strong>Fluidoterapia:</strong> gato tem baixa capacitância vascular (volemia 62–66 mL/kg). Não ultrapassar <strong>3 mL/kg/h</strong> na manutenção/internação (exceto choque/prova de carga). Linhas B ou efusão no T-FAST durante internação = hipervolemia.</li>
+<li>Enrofloxacina: <strong>NUNCA exceder 5 mg/kg/dia</strong> (risco de cegueira irreversível por degeneração retiniana; IV rápido pode causar convulsão; SC pode causar necrose cutânea).</li>
+<li><strong>Doxiciclina e Clindamicina:</strong> risco de esofagite e estenose esofágica; <strong>sempre</strong> administrar com água (5 mL em seringa) ou alimento úmido/azeite/manteiga/churu (nunca em paciente dispneico ou incapaz de deglutir).</li>
+<li><strong>AINEs:</strong> doses 25–50% menores que cães; usar massa magra em obesos; nunca em desidratado, hipotenso, hipovolêmico ou renal descompensado.</li>
+<li><strong>IECA (Enalapril/Benazepril) e Losartana:</strong> gatos têm alta expressão de quimases (IECA funciona mal) e não ativam losartana; para PA usar <strong>Anlodipino</strong> e para proteinúria usar <strong>Telmisartana (Semintra)</strong> / <strong>Mirtazapina</strong>.</li>
+<li><strong>Corticoides:</strong> preferir <strong>Prednisolona</strong> à Prednisona. <strong>Não</strong> prescrever em complexo respiratório felino, animais imaturos, fraturas ou úlcera de córnea.</li>
+<li><strong>Alimentação forçada:</strong> <strong>NÃO realizar</strong> (risco de broncoaspiração, hemólise/rabdomiólise). Se anorexia &gt; 48h após mirtazapina sem resposta → <strong>sondagem / tubo esofágico</strong>.</li>
+<li><strong>Síndrome serotoninérgica:</strong> não associar ondansetrona com opioide ou antidepressivo (mirtazapina, trazodona, amitriptilina, fluoxetina) no mesmo dia.</li>
+<li><strong>Fármacos com ajuste de dose e intervalo em felinos:</strong></li>
+<li><strong>Cloranfenicol:</strong> deve ser feito ajuste de dose e intervalo.</li>
+<li><strong>Benzodiazepínicos:</strong> deve ser feito ajuste de intervalo.</li>
+<li><strong>Dipirona:</strong> deve ser feito ajuste de intervalo (<code>12,5 mg/kg SID</code>).</li>
+<li><strong>Digoxina:</strong> deve ser feito ajuste de intervalo a cada 48h.</li>
+<li><strong>Carprofeno:</strong> deve ser feito ajuste de dose e intervalo para <code>0,5</code> ou <code>1 mg/kg</code> a cada 48h.</li>
+<li><strong>Salicilatos:</strong> deve ser feito ajuste de intervalo (em caso de risco de trombose) para <code>30 mg</code> a cada 72 horas.</li>
+</ul></div>
+            </div>
+            </div>
+              </div>
+              <div class="card-row">
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.1 Náusea e Vômito (Paciente Estável)</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Gato adulto estável, sem obstrução ou choque (investigar corpo estranho linear, DRC, pancreatite, tríade felina, dor oral/não oral).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Opção 1 — Maropitant (10 mg/mL — extrabula em gatos):</strong> 1 mg/kg (0,1 mL/kg) SC a cada 24h (1 dose e reavaliar em 24h).</li>
+<li><strong>Opção 2 — Ondansetrona (náusea química — extrabula):</strong> 0,5 mg/kg VO a cada 12h (ou IV lento hospitalar).</li>
+<li><strong>Observações:</strong> Metoclopramida tem baixa eficácia em gatos. Maropitant é melhor para náusea por dor; ondansetrona para náusea química (nunca associar ondansetrona + mirtazapina no mesmo dia).</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.2 Anorexia</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Gato com inapetência/anorexia (investigar anosmia, obstrução nasal/dispneia, causa medicamentosa, dor oral/não oral e náusea). <strong>Tratar a causa principal e a náusea/dor antes de estimular o apetite.</strong></li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Mirtazapina:</strong> 1,88–2 mg/gato VO a cada 48h (ou 24h em não-DRC conforme G01; em <strong>DRC ou hepatopata: a cada 48–72h</strong>). Via <strong>transdérmica</strong>: 4–5 mg/gato na face interna da orelha.</li>
+<li><strong>Ciproheptadina (Cobavital/Cobactin):</strong> 1–2 mg/gato VO SID ou 2 mg/gato BID.</li>
+<li><strong>Capromorelina:</strong> 2 mg/kg VO SID (cautela em diabéticos; pode causar sialorreia, bradicardia transitória e hipotensão).</li>
+<li><strong>Observações:</strong> Nunca associar ondansetrona + mirtazapina no mesmo dia. <strong>NÃO realizar alimentação forçada</strong> (risco de broncoaspiração e rabdomiólise). Se <strong>48h após mirtazapina</strong> sem comer → <strong>sondagem + tubo esofágico</strong>.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row">
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.3 Prurido e Pulgas</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Infestação por pulgas ou dermatite alérgica à picada de pulgas (investigar ácaros e dermatofitose).</li>
+<li><strong>Terapêutica (todas as pipetas pela faixa de peso da bula felina, mensal):</strong></li>
+<li><strong>Opção 1 — Selamectina tópica (Revolution 6%):</strong> mín. 6 mg/kg tópico (ex.: 2,6–7,5 kg = 45 mg / 0,75 mL).</li>
+<li><strong>Opção 2 — Fluralaner tópico felino.</strong></li>
+<li><strong>Opção 3 — Imidacloprida + Moxidectina felino.</strong></li>
+<li><strong>Opção 4 — Selamectina + Sarolaner.</strong></li>
+<li><strong>Opção 5 — Fipronil (± S-Metopreno) felino</strong> (~0,5 mL/gato).</li>
+<li><strong>Opção 6 (Adjuvante ação rápida 24h) — Nitenpiram:</strong> 11,4 mg/gato VO (dose pontual; sem efeito residual).</li>
+<li><strong>Observações:</strong> <strong>PROIBIDO</strong> usar produtos caninos com permetrina. Isoxazolínicos (fluralaner, sarolaner): cautela em histórico convulsivo. Aplicar onde o gato não alcance lamber e separar animais até secar.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.4 Otite por <em>Otodectes</em></span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Ácaros confirmados por otoscopia/microscopia (avaliar citologia para infecção secundária e otoscopia para pólipos/otite média).</li>
+<li><strong>Terapêutica (aplicação tópica na pele/nuca — NUNCA instilar a pipeta no ouvido):</strong></li>
+<li><strong>Opção 1 — Selamectina tópica:</strong> mín. 6 mg/kg (ex.: 2,6–7,5 kg = 45 mg / 0,75 mL), dose única na pele; reavaliar em 30 dias.</li>
+<li><strong>Opção 2 — Imidacloprida + Moxidectina felino:</strong> pipeta pela faixa de peso, reavaliar em 30 dias.</li>
+<li><strong>Opção 3 — Fluralaner + Moxidectina felino:</strong> pipeta única pela bula; reavaliar em 28–30 dias (cautela em histórico convulsivo).</li>
+<li><strong>Opção 4 — Selamectina + Sarolaner:</strong> pipeta pela bula; reavaliar em 30 dias.</li>
+<li><strong>Observações:</strong> Tratar infecção bacteriana/fúngica secundária conforme citologia e contactantes.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row card-row-single">
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.5 Asma Felina / Broncoconstrição</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Doença inflamatória brônquica com sibilos/dispneia expiratória e padrão bronquial ao RX (3 projeções). <strong>Dispneia ativa exige estabilização hospitalar (O2, manipulação mínima) antes de medicação oral ou exames.</strong></li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Crise aguda / emergência:</strong></li>
+<li class='sub-li'>Oxigenoterapia (máscara, gaiola ou cânula nasal conforme tolerância; monitorar temperatura).</li>
+<li class='sub-li'><strong>Salbutamol inalatório (Aerolin 100 mcg/dose):</strong> 2 jatos com espaçador e máscara felina (pode repetir até q4h na crise conforme avaliação; não usar em cardiopatias, hipertensão, hipertireoidismo, convulsão e diabetes).</li>
+<li class='sub-li'><strong>Seretide (25 mcg + 125 mcg/dose):</strong> 2 jatos e manter por 10 segundos, a cada 12 horas durante 10 dias.</li>
+<li class='sub-li'><strong>Terbutalina injetável:</strong> 0,01 mg/kg SC, IM ou IV (solução 0,5 mg/mL → 0,02 mL/kg; monitorar taquicardia).</li>
+<li><strong>Controle após estabilização, se necessário:</strong></li>
+<li class='sub-li'><strong>Prednisolona:</strong> em casos intensos realizar 1,5 mg/kg VO a cada 24h por 3 dias. Se uso crônico: 1–2 mg/kg VO a cada 12–24h por 5–7 dias iniciais, seguido de desmame sugerido: Dias 1–7: 1 mg/kg q12h → Dias 8–14: 1 mg/kg q24h (manhã) → Dias 15–21: 0,5 mg/kg q24h → Dias 22–28: 0,5 mg/kg em dias alternados.</li>
+<li><strong>Observações:</strong> Broncodilatador não substitui corticoide e é contraindicado se cardiomiopatia hipertrófica ou hipertensão arterial.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row-wide">
+            <div class="card card-pink card-wide">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.6 Urólitos</span></div>
+              <div class="card-body"><table><thead><tr><th>Tipo</th><th>Espécie Principal</th><th>pH Urinário</th><th>Radiodensidade</th><th>Dissolução?</th></tr></thead><tbody>
+<tr><td><strong>Estruvita</strong> <em>(liso)</em></td><td>Cão (ITU) / Gato</td><td>Alcalino (&gt; 7)</td><td>Radiopaco</td><td><strong>SIM</strong> (Dieta)</td></tr>
+<tr><td><strong>Oxalato de Ca</strong> <em>(pontas)</em></td><td>Gato &gt; Cão</td><td>Ácido (&lt; 6,5)</td><td>Muito Radiopaco</td><td><strong>NÃO</strong> (Cirurgia)</td></tr>
+<tr><td><strong>Urato</strong></td><td>Dálmata / Shunt</td><td>Ácido</td><td>Radiolucente</td><td><strong>SIM</strong> (Alopurinol)</td></tr>
+<tr><td><strong>Cistina</strong></td><td>Cão (Genético)</td><td>Ácido</td><td>Pouco Radiopaco</td><td><strong>SIM</strong> (2-MPG)</td></tr>
+</tbody></table>
+<ul>
+<li><strong>Tentativa de Dissolução:</strong></li>
+<li><strong>Estruvita:</strong> Dieta Acidificante (4–6 semanas) ± Antibiótico.</li>
+<li><strong>Urato:</strong> Alopurinol + Dieta Baixa Purina.</li>
+<li><strong>Cistina:</strong> 2-MPG + Alcalinização.</li>
+<li><strong>Monitoramento:</strong> RX/US a cada 2–4 semanas.</li>
+<li><strong>Remoção Necessária (Cirurgia / Litotripsia):</strong></li>
+<li><strong>Oxalato de Cálcio:</strong> NÃO dissolve (principal indicação).</li>
+<li><strong>Obstrução Uretral:</strong> Emergência.</li>
+<li><strong>Falha Terapêutica:</strong> Sem redução após 4 semanas de dieta.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row card-row-single">
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.7 Cistite Idiopática Felina</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> oligúria, urina fora da caixinha de areia e em alguns casos hematúria.</li>
+<li><strong>Tratamento:</strong></li>
+<li><strong>MEMO:</strong> Caixa de areia (N+1), enriquecimento ambiental (verticalização), esconderijos, feromônio facial, dieta úmida (hidratação) e estabelecimento de rotina.</li>
+<li><strong>Adjuvante — Gabapentina:</strong> 5–10 mg/kg VO a cada 8–12h (reduzir em DRC para 3 mg/kg).</li>
+</ul></div>
+            </div>
+            </div><div class="card-row-wide">
+            <div class="card card-pink card-wide">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.8 Gato Obstruído (DTUIF Obstrutiva / Hipercalemia)</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> <strong>EMERGÊNCIA!</strong> Esforço repetido sem urinar, bexiga distendida e tensa, vocalização, dor intensa, vômitos, hipotermia/bradicardia (risco de morte em 24–48h por hipercalemia K+ 8–9 mEq/L e acidose metabólica).</li>
+<li><strong>Terapêutica (Ação Imediata 0–30 min):</strong></li>
+<li>Obter acesso IV, coletar sangue (eletrólitos, creatinina, hemogasometria) e <strong>ECG contínuo</strong>.</li>
+<li><strong>1) Cardioproteção (se alterações no ECG por hipercalemia):</strong> <strong>Gluconato de Cálcio 10%</strong> 0,5–1 mL/kg IV lento em 10–20 min (não reduz K+, protege o coração).</li>
+<li><strong>2) Fluidoterapia:</strong> <strong>NaCl 0,9%</strong>; se hipovolemia, bolus felino 5–11 mL/kg em 15–30 min. <strong>NÃO usar furosemida antes da desobstrução.</strong></li>
+<li><strong>3) Analgesia:</strong></li>
+<li class='sub-li'><strong>Metadona:</strong> 0,2 mg/kg IM (0,02 mL/kg de 10 mg/mL).</li>
+<li><strong>4) Desobstrução rápida (tratamento definitivo da hipercalemia):</strong></li>
+<li class='sub-li'>Realizar <strong>massagem peniana antes da desobstrução</strong>. Protocolo de sedação sugerido: MPA <strong>Acepran 0,025 mL/kg + Petidina 2 mg/kg IM</strong> (aguardar 10 min) → <strong>Propofol 2–3 mg/kg + Cetamina 0,1 mL/kg</strong>; desobstruir com <strong>cateter Tom Cat 3,5Fr + flush salino</strong> e, após, fixar <strong>sonda uretral nº 4 em circuito fechado</strong>.</li>
+<li><strong>Adjuvantes para hipercalemia (só se persistir grave ou atrasar desobstrução):</strong> Insulina Regular 0,1–0,25 U/kg IV + Glicose 0,5–1 g/kg IV (monitorar glicemia q1–2h) <strong>OU</strong> Terbutalina 0,01 mg/kg SC; Bicarbonato de Sódio apenas se acidose metabólica documentada na gasometria.</li>
+<li><strong>Pós-desobstrução:</strong> <strong>poliúria intensa nas primeiras 24–48 horas</strong>; monitorar débito urinário, peso, ECG e <strong>eletrólitos entre 6–12 horas (por hipocalemia)</strong> (K+ q2–4h na fase crítica). Dipirona/Tramal, Tansulosina BID, Acepran 0,025 mL/kg IM TID (se indicado), fluidoterapia para diurese pós-obstrutiva. AINE apenas se sem azotemia/hidratado.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row">
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.9 Cistite Bacteriana Confirmada</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Sinais urinários + cultura/achados compatíveis (comum em gatos idosos/comorbidades). Não aplicar em cistite idiopática estéril.</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Cistite simples:</strong> Amoxicilina 15 mg/kg VO a cada 12h durante 3 a 5 dias.</li>
+<li><strong>Cistite complicada:</strong> Realizar cultura; Amoxicilina 15 mg/kg VO a cada 12h durante 7 a 14 dias.</li>
+<li><strong>Observações:</strong> Avaliar creatinina, diabetes e obstrução. Reavaliar em 3–5 dias; sem melhora em 7 dias → investigar cálculo, tumor ou anomalia anatômica.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.10 Síndrome Cardiorrenal e Hipertensão</span></div>
+              <div class="card-body"><ul>
+<li><strong>Classificação Cardiorrenal:</strong></li>
+<li><strong>Tipo 1:</strong> Cardíaca Aguda → Renal Aguda.</li>
+<li><strong>Tipo 2:</strong> Cardíaca Crônica → Renal Crônica.</li>
+<li><strong>Tipo 3:</strong> Renal Aguda → Cardíaca Aguda.</li>
+<li><strong>Tipo 4:</strong> Renal Crônica → Cardíaca Crônica <em>(Comum em Vet)</em>.</li>
+<li><strong>Tipo 5:</strong> Sistêmica (Sepse / Amiloidose) → Ambos.</li>
+<li><strong>Hipertensão:</strong></li>
+<li><strong>Mecanismo:</strong> Ativação SRAA → Retenção Na/H2O → Lesão Glomerular.</li>
+<li><strong>Tratamento (Gatos):</strong> <strong>Amlodipina</strong> (<code>0,625–1,25 mg/gato SID</code>) — Bloqueador de Canal de Ca.</li>
+<li><strong>Meta:</strong> <strong>PAS &lt; 160 mmHg</strong> (redução gradual).</li>
+</ul></div>
+            </div>
+            </div><div class="card-row">
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.11 Dor Aguda e Pós-Operatório (Internação)</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Gato hospitalizado com monitorização por escala de dor.</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Opção 1 — Metadona (10 mg/mL):</strong> 0,2 mg/kg (0,02 mL/kg) IM a cada 4–6h (para gatos pequenos &lt; 3 kg, diluir 1 mL metadona + 1 mL NaCl 0,9% = 5 mg/mL e fazer 0,04 mL/kg).</li>
+<li><strong>Opção 2 — Buprenorfina (0,3 mg/mL):</strong> 0,02 mg/kg (0,067 mL/kg) IV, IM ou OTM a cada 6–8h (dor leve a moderada).</li>
+<li><strong>Opção 3 — Butorfanol:</strong> 0,2–0,4 mg/kg IV ou IM (duração curta 1–2h; apenas dor leve ou procedimentos rápidos/toracocentese).</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.12 Giardíase Sintomática</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Diarreia com testes compatíveis (coproparasitológico 3 amostras em dias seguidos com teste de giardia). Em gatos jovens com diarreia de intestino grosso refratária, considerar <em>Tritrichomonas</em>.</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Fenbendazol:</strong> 50 mg/kg VO a cada 24h por 3 dias. Em gatos abaixo de 1 kg pode aumentar a dose até 100 mg/gato.</li>
+<li><strong>Observações:</strong> Evitar albendazol. Higienizar caixas, ambiente e pelagem.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row">
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.13 Hemoplasmose Clínica (<em>Mycoplasma</em>)</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Anemia hemolítica + quadro compatível (icterícia, mucosas hipocoradas, esfregaço/PCR). Avaliar FIV/FeLV e necessidade de transfusão.</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Antibioticoterapia — Doxiciclina:</strong> 5 mg/kg VO a cada 12h por <strong>28 dias</strong> (14 dias aceito em casos leves pela ABCD). Sempre administrar com alimento ou água (5 mL) pelo risco de esofagite.</li>
+<li><strong>Observações (Interações):</strong> Não associar suplementos de cálcio, ferro, fosfato e alumínio; remover da dieta alimentar alimentos como fígado, leite, queijo, danoninho. Em caso de uso contínuo de <strong>clopidogrel</strong>, trocá-lo por <strong>rivaroxabana</strong>, pois clopidogrel causa quelação de tetraciclinas e quinolonas. Se necessitar <strong>omeprazol</strong>, realizar em doses baixas e remoção gradual (manter o pH entre 3 e 4, com dose de <code>1 mg/kg BID</code>, duração máxima de 1 a 2 semanas e desmame lento e gradual ao longo de 3 semanas), pois a doxiciclina necessita do suco gástrico para absorção. Corticoide não é rotineiro.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-review-red">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.14 Toxoplasmose Clínica</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Doença ativa compatível (sinais oculares, neurológicos ou respiratórios; sorologia positiva isolada não equivale a doença ativa).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Opção 1 — Clindamicina:</strong> 10–12,5 mg/kg VO a cada 12h por <strong>28 dias</strong> (sempre com alimento ou água para evitar esofagite).</li>
+<li><strong>Opção 2 — Sulfametoxazol + Trimetoprima (extrabula):</strong> 15 mg/kg (da associação) VO a cada 12h por 28 dias (sialorreia intensa; monitorar hemograma seriado e ceratoconjuntivite seca).</li>
+<li><strong>Opção 3 (Reserva limitada) — Azitromicina:</strong> 10 mg/kg VO a cada 24h.</li>
+<li><strong>Opção 4 (Reserva grave/refratária) — Pirimetamina + Sulfonamida + Ácido Folínico:</strong> protocolo especializado (alta mielotoxicidade).</li>
+<li><strong>Observações:</strong> Não associar corticoide sistêmico sem indicação específica. Reavaliar em 48–72h; dispneia ou piora neurológica exigem internação.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row">
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.15 Estresse de Transporte e Consulta</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Gato com medo de transporte/manipulação (não usar sedação para mascarar dispneia ou emergência).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Opção 1 — Gabapentina:</strong> <strong>100 mg/gato</strong> VO (ou 20–30 mg/kg; 150 mg se saudável muito reativo; 50 mg se enfermo) 90–120 minutos antes da consulta/transporte.</li>
+<li class='sub-li'><strong>Felinos com DRC:</strong> entrar com <code>3 mg/kg</code> se dor e <code>50 mg/gato</code> se ansiedade, porque há demora de metabolização.</li>
+<li class='sub-li'><strong>Felinos com hipertireoidismo:</strong> para ansiedade <code>20 mg/kg</code> uma hora antes de sair de casa, pois estes animais são mais irritados.</li>
+<li><strong>Opção 2 — Trazodona:</strong> <strong>50 mg/gato</strong> VO ~90 min antes (liberação imediata; reduzir em idosos/frágeis/hepatopatas/renais; não repetir no mesmo dia; não associar a outros serotoninérgicos).</li>
+<li><strong>Opção 3 (Adjuvante) — Feromônio facial felino spray:</strong> borrifar na caixa 15 min antes.</li>
+<li><strong>Observações:</strong> Pode causar sedação/ataxia — evitar saltos. Acepromazina isolada não é ansiolítica.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-review-red">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.16 Panleucopenia Felina</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Gastroenterite grave com leucopenia (perfil, hemogasometria, US, hemograma a cada 2 dias).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Internação:</strong> Reposição hidroeletrolítica (respeitar limite de volemia felina pós-estabilização).</li>
+<li><strong>Antieméticos:</strong> Cerênia, Plasil, Emedron.</li>
+<li><strong>Antibióticos:</strong> Trissulfin, Ceftriaxona, Landic, Agemoxi.</li>
+<li><strong>Protetor gástrico:</strong> Cimetidina, Omeprazol, Sucralfato.</li>
+<li><strong>Estimulante de apetite:</strong> Cobavital e Mirtz.</li>
+<li><strong>Se leucopenia:</strong> Filgrastim (hemograma diário para suspender ao normalizar). Transfusão se necessário.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row">
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.17 FIV e FeLV</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Retrovírus felinos (teste rápido/PCR, hemograma, proteínas totais e albumina aumentadas). Filhotes mamando devem ser retestados após desmame.</li>
+<li><strong>Terapêutica:</strong></li>
+<li>Tratamento sintomático e suporte das infecções secundárias; <strong>isolar o paciente</strong>; internação se necessário.</li>
+<li><strong>Se infecção bacteriana secundária:</strong> Clindamicina 11 mg/kg VO BID.</li>
+<li><strong>Adjuvantes:</strong> Nuxcell; estimulante de apetite se necessário.</li>
+<li><strong>Observações:</strong> <strong>Não</strong> usar eritropoetina em FeLV positivo.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-review-red">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.18 PIF (Peritonite Infecciosa Felina)</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Forma efusiva (líquido pleural/abdominal: exsudato asséptico com densidade &gt; 1,018, relação albumina/globulina &lt; 0,44) ou não efusiva (febre, anorexia, letargia, perda de peso).</li>
+<li><strong>Terapêutica:</strong></li>
+<li>Drenagem se necessário (abdominocentese / toracocentese).</li>
+<li><strong>Se infecção bacteriana secundária:</strong> Clindamicina 11 mg/kg BID.</li>
+<li><strong>Suporte:</strong> Analgésico, antipirético e Nuxcell.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row">
+            <div class="card card-review-red">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.19 Intoxicação por Permetrina</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Exposição a produto canino com permetrina causando tremores, fasciculações, hipertermia e/ou convulsões. <strong>Estabilizar antes de dar banho.</strong></li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Opção 1 (Convulsão) — Diazepam:</strong> 0,5 mg/kg (0,1 mL/kg de 5 mg/mL) IV lento, titulado à resposta (benzodiazepínicos têm eficácia limitada para tremores).</li>
+<li><strong>Opção 2 (Hospitalar — escolha no Brasil para tremores/toxicose) — Emulsão Lipídica IV 20%:</strong> <strong>15 mL/kg IV em 60 minutos</strong> (0,25 mL/kg/min), sem bolus e em linha exclusiva (monitorar lipemia, triglicérides, pancreatite e sobrecarga volêmica).</li>
+<li><strong>Opção 3 — Midazolam:</strong> 0,2 mg/kg IV/IM/IN; recorrência em CRI 0,1–0,5 mg/kg/h.</li>
+<li><strong>Opção 4 (Refratários / UTI) — Propofol ou Alfaxalona em infusão</strong> (com intubação, O2 e monitorização) <strong>OU Fenobarbital</strong> 2–4 mg/kg IV lento.</li>
+<li><strong>Observações:</strong> Após estabilizar, lavar suavemente com detergente neutro e água morna (secar e monitorar temperatura). Não usar xampu inseticida adicional.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.20 Metemoglobinemia (Intoxicação Oxidativa)</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Cianose cor ferruginosa / sangue cor de tijolo, dispneia, corpúsculos de Heinz e hemólise (ex.: paracetamol, benzocaína; intoxicação por alimentação como cebola e papinhas de bebê; pacientes com hipertireoidismo e diabetes descompensadas).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Realizar internação.</strong> Oxigenoterapia imediata; transfusão sanguínea se hematócrito baixo; hemogasometria (acidose metabólica).</li>
+<li><strong>N-Acetilcisteína (antioxidante e quelante):</strong> <strong>140 mg/kg IV ou SC</strong> (dose de ataque) + <strong>19 doses de 70 mg/kg QID</strong> (5 dias de internação).</li>
+</ul></div>
+            </div>
+            </div><div class="card-row card-row-single">
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.21 Dispneia / Efusão Pleural / Edema Pulmonar</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Dispneia paradoxal + hipofonese = efusão pleural ou pneumotórax (<strong>NUNCA</strong> fazer RX antes de estabilizar; fazer T-FAST). Crepitação + taquicardia importante = edema pulmonar cardiogênico (pneumonia raramente causa taquicardia).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Oxigenoterapia</strong> (máscara, gaiola ou sonda nasal) + repouso na posição de conforto + acesso venoso sem estresse.</li>
+<li><strong>Sedação para ansiólise:</strong> <strong>Butorfanol</strong> isolado (0,1–0,4 mg/kg) ± <strong>Acepromazina</strong> em dose baixa. <strong>NÃO usar dexmedetomidina</strong> (vasoconstrição intensa e risco de LRA).</li>
+<li><strong>Efusão pleural:</strong> Toracocentese no 7º EIC (linha de macicez; enviar líquido para análise física, química, citológica e cultura aeróbia/anaeróbia/fúngica se piotórax).</li>
+<li><strong>Edema pulmonar:</strong> <strong>Furosemida</strong> (manutenção 1 mg/kg BID ou 2 mg/kg SID; monitorar hipotensão e eletrólitos K+, Na+, Ca2+).</li>
+</ul></div>
+            </div>
+            </div><div class="card-row-wide">
+            <div class="card card-pink card-wide">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>2.22 Doença Renal Crônica (DRC)</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Azotemia persistente, isostenúria/urina diluída, rins diminuídos ao US, anemia, hipertensão arterial, perda de peso (estadiamento IRIS/SDMA; repetir ureia/creatinina a cada 48h na internação).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Fluidoterapia:</strong> RL + Complexo B (exceto oncológicos) ± KCl: Cães 50–100 mL/kg/dia | Gatos 60–80 mL/kg/dia (cuidado com limite de 3 mL/kg/h em gatos estáveis).</li>
+<li><strong>Antieméticos / Protetores:</strong> Emedron, Metoclopramida, Cerênia; Omeprazol, Cimetidina 5 mg/kg, Sucralfato (0,25 g/gato; 20–30 mg/kg cão VO BID). <em>(Gatos não fazem hipergastrinemia por DRC da mesma forma; usar IBP só se vômito refratário).</em></li>
+<li><strong>Hipertensão (&gt; 170 mmHg):</strong> <strong>Anlodipino</strong> 0,1–0,5 mg/kg VO SID (cães) | <strong>0,625–1,25 mg/gato</strong> VO SID (gatos).</li>
+<li><strong>Proteinúria:</strong> Cães: Benazepril ou Enalapril 0,25–0,5 mg/kg (monitorar TFG). Gatos: preferir <strong>Telmisartana (Semintra)</strong> / Mirtazapina (IECA pouco eficaz por quimases).</li>
+<li><strong>Hiperfosfatemia / Hipocalcemia / Hipocalemia:</strong> Hidróxido de Alumínio 20–90 mg/kg (cães) ou 10–90 mg/kg (gatos) VO BID/TID pós-refeição; Carbonato de Cálcio 90–150 mg/kg/dia VO jejum (cães); Gluconato de Potássio 1–6 mEq/gato/dia ou KCl na fluído.</li>
+<li><strong>Anemia:</strong> Sulfato Ferroso 100–300 mg/cão ou 50–100 mg/gato VO SID (não dar VO se alteração gástrica; 50 mg/gato IM semanal). <strong>Eritropoetina</strong> (só em DRC avançada arregenerativa; <strong>NÃO usar em FeLV+</strong>): 50–100 U/kg dias intercalados até Ht 35% (cães) ou 30% (gatos), depois desmame. Transfusão em último caso.</li>
+<li><strong>Acidose metabólica:</strong> Citrato de Potássio 40–75 mg/kg (cães) ou 40–60 mg/kg (gatos) VO BID <strong>OU</strong> Bicarbonato de Sódio 8–10 mg/kg (cães) ou 8–12 mg/kg (gatos) VO BID/TID.</li>
+<li><strong>Observações:</strong> <strong>Evitar AINEs</strong> (inibem prostaglandinas e causam isquemia glomerular; se LRC, considerar ajuste extremo/contraindicação). Síndrome cardiorrenal: cautela com furosemida.</li>
+</ul></div>
+            </div>
+            </div>
+            </section>
+            
+            <section id="sec-doencas-comuns" class="sheet page-break">
+              <div class="sec-header-wrap">
+                <div class="banner-title"><div class="banner-kicker">GUIA PRÁTICO · PLANTÃO VETERINÁRIO</div><h2>3. Doenças Comuns em Cães e Gatos</h2></div>
+                
+                <div class="card-row">
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>Pancreatite</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Dor abdominal, vômitos, anorexia (confirmar com Lipase Pancreática Específica, US abdominal, perfil, hemogasometria, glicemia).</li>
+<li><strong>Terapêutica:</strong></li>
+<li>Correção hidroeletrolítica + suplementação de K+ se vômitos frequentes.</li>
+<li><strong>Antieméticos:</strong> Cerenia, Emedron. <strong>Protetor gástrico:</strong> Cimetidina, Omeprazol.</li>
+<li><strong>Analgésicos:</strong> Buscopan (evitar em gatos hipertensos), Dipirona, Tramadol, Morfina/Metadona (se abdômen agudo).</li>
+<li><strong>ATB (se indicado):</strong> Penicilina, Amoxicilina, Enrofloxacina associada a Metronidazol; AIE conforme avaliação.</li>
+<li>Jejum alimentar de 48h (ou nutrição precoce conforme gravidade) → reintroduzir dieta com baixo teor de gordura gradualmente.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>Gastrite / Úlcera Gástrica</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Vômitos frequentes/refratários, suspeita de gastrite erosiva ou úlcera (por AINE, corticoide, neoplasia, hipertrofia pilórica).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Antieméticos:</strong> Cerenia, Emedron, Plasil.</li>
+<li><strong>Protetores gástricos (para manter pH 3–4):</strong></li>
+<li class='sub-li'><strong>Omeprazol:</strong> 1 mg/kg VO/IV BID por no máx. 1–2 semanas, com <strong>desmame lento ao longo de 3 semanas</strong> (evitar efeito rebote de gastrina/acidez; em esofagite de refluxo anestésico: 2 doses de 1,45–2,20 mg/kg antes da cirurgia).</li>
+<li class='sub-li'><strong>Cimetidina</strong> (obs.: ranitidina não tem efeito em gatos).</li>
+<li class='sub-li'><strong>Sucralfato:</strong> indicado para gastrite erosiva/úlcera (não associar junto ao omeprazol; retarda absorção de quinolonas em 6h).</li>
+<li class='sub-li'><strong>Antiespasmódico (se cólica):</strong> Buscopan (cautela em gatos pela hipertensão).</li>
+<li><strong>Observação:</strong> Não pode administrar anti-inflamatório para animal com úlcera gástrica.</li>
+</ul></div>
+            </div>
+            </div>
+              </div>
+              <div class="card-row">
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>Abscesso</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Coleção purulenta localizada (hemograma, RX se cabeça/osso, US se abdominal, citologia se dúvida).</li>
+<li><strong>Terapêutica:</strong></li>
+<li>Drenagem por agulha ou lancetagem + tricotomia, limpeza e curativo.</li>
+<li><strong>Consultório (oferecer ≥ 2 dias injetável):</strong> ATB (Pentabiótico, Agemoxi) + AINE (Meloxicam) + Analgésico (Dipirona e/ou Tramal) <em>(Meloxicam: 0,1 mg/kg/dia em caso de felinos)</em>.</li>
+<li><strong>Casa:</strong> Cefalexina / Agemoxi / Clindamicina BID 7 dias + AINE SID 3–5 dias + analgésico S/N + limpeza com Clorexidina BID + pomada/spray cicatrizante.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>Dermatite Úmida</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Lesão cutânea úmida aguda (hemograma se febre).</li>
+<li><strong>Terapêutica:</strong></li>
+<li>Tricotomia obrigatória + limpeza com SF ou água oxigenada + Clorexidina + Crema 6a ou Rifocina (2–3 dias injetável com Agemoxi/Penta, Meloxicam, Dipirona/Tramal) <em>(Meloxicam: 0,1 mg/kg/dia em caso de felinos)</em>.</li>
+<li><strong>Casa:</strong> Cefalexina/Agemoxi/Clindamicina + Meloxicam + Dipirona + curativo (Riohex + Crema/Dermotrat ou óleo de ozônio) + controle de ectoparasitas; retorno em máx. 1 semana <em>(Meloxicam: 0,1 mg/kg/dia em caso de felinos)</em>.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row">
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>Dermatite Fúngica (Dermatofitose)</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Alopecia/descamação compatível (perfil básico/hepático, cultura fúngica — prazo 30 dias úteis — e bacteriana).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Itraconazol:</strong> 5–10 mg/kg VO SID por 8 semanas iniciais (manter ≥ 4 semanas após cura clínica) <strong>OU</strong> <strong>Cetoconazol (Ceto-C):</strong> 10 mg/kg VO SID pelo mesmo período.</li>
+<li>Banhos com Cetodine/Micodine + tópico Dermotrat Spray ou Cetoconazol Spray + Nexgard Spectra.</li>
+<li><strong>Observações (Interações CYP450):</strong> Antifúngicos azólicos inibem CYP450: reduzir <strong>Ciclosporina em 50%</strong>; reduzir <strong>Amitriptilina/Midazolam para 25% da dose</strong> (risco de sedação intensa); <strong>Clopidogrel</strong> aumenta risco de intoxicação por itraconazol/cetoconazol; <strong>Omeprazol</strong> reduz absorção dos azólicos.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>Otohematoma</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Coleção sanguinolenta em pavilhão auricular (sempre investigar e tratar otite de base!).</li>
+<li><strong>Terapêutica:</strong></li>
+<li>Drenagem sob anestesia (tricotomia, lancetagem dupla, fixação de brinco por 3 dias).</li>
+<li><strong>Casa:</strong> Agemoxi ou Cefalexina + AINE + Analgésico + limpeza (clorexidina + SF) + Crema 6a/Vetaglos + colar elizabetano integral + tratamento da otite.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row">
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>Úlcera de Córnea</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Teste de fluoresceína positivo (Schirmer se necessário).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Tobramicina colírio</strong> QID por 7 dias iniciais + <strong>Lubrificante ocular</strong> (Systane, Lacrifilm) <strong>OU</strong> <strong>Ciprovet</strong> QID por 7 dias iniciais.</li>
+<li>Colar elizabetano em período integral + retorno semanal.</li>
+<li><strong>Observações:</strong> <strong>PROIBIDO</strong> usar corticoide tópico (risco de perfuração ocular).</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>Conjuntivite</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Inflamação conjuntival com teste de fluoresceína negativo (fazer Schirmer para descartar KCS).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Keravit</strong> ou <strong>Tobradex</strong> BID por 7 dias iniciais + colar elizabetano obrigatório em período integral.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row card-row-single">
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>Pielonefrite / Cistite Complicada</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Infecção urinária com febre, dor renal, sinais sistêmicos ou comorbidade (coletar urina por cistocentese para cultura antes do ATB).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Cistite complicada:</strong> 7–14 dias (Amoxicilina 1ª linha; Cefalosporinas 2ª linha).</li>
+<li><strong>Pielonefrite:</strong> 4–6 semanas (<strong>Fluoroquinolonas</strong> guiadas por cultura/resistência).</li>
+<li><strong>Observações:</strong> Evitar aminoglicosídeos na insuficiência renal. Reavaliar em 3–5 dias; se sem melhora em 7 dias, investigar cálculo, tumor ou anomalia anatômica.</li>
+</ul></div>
+            </div>
+            </div>
+            </section>
+            
+            <section id="sec-comuns" class="sheet page-break">
+              <div class="sec-header-wrap">
+                <div class="banner-title"><div class="banner-kicker">GUIA PRÁTICO · PLANTÃO VETERINÁRIO</div><h2>4. Cães e Gatos (Casos e Emergências Comuns)</h2></div>
+                
+                <div class="card-row">
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>4.1 Convulsão Ativa / Estado de Mal Epiléptico</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Crise convulsiva &gt; 5 minutos ou crises repetidas sem recuperação da consciência. Proteger de trauma, acesso IV, O2, medir glicemia e temperatura.</li>
+<li><strong>Terapêutica (1ª linha):</strong></li>
+<li><strong>Opção 1 — Diazepam (5 mg/mL):</strong> <strong>0,5 mg/kg</strong> (0,1 mL/kg) IV lento em cão ou gato, titulado à resposta.</li>
+<li><strong>Opção 2 — Midazolam (5 mg/mL):</strong> <strong>0,2 mg/kg</strong> (0,04 mL/kg) IV, <strong>IM</strong> (absorção confiável, ao contrário do diazepam) ou <strong>Intranasal</strong> (sem acesso IV).</li>
+<li><strong>Opção 3 (Só cão sem acesso IV) — Diazepam retal e intranasal:</strong> 1–2 mg/kg (0,2–0,4 mL/kg) com cânula (no gato preferir midazolam IM/IN).</li>
+<li><strong>2ª linha hospitalar (se persistir ou recidivar):</strong></li>
+<li><strong>Fenobarbital</strong> <em>(se o animal já fizer uso de Gardenal)</em>: 2–4 mg/kg IV lento por incremento (máx. 20 mg/min).</li>
+<li><strong>Propofol:</strong> bolus 2–4 mg/kg IV → CRI 0,1–0,4 mg/kg/min (com via aérea e monitorização).</li>
+<li><strong>Observações:</strong> Não misturar diazepam com outros fármacos na mesma seringa. Não usar diazepam oral contínuo em gatos.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>4.2 Hipoglicemia Sintomática</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Glicemia baixa (&lt; 60 mg/dL) com sinais neurológicos/fraqueza/convulsão (investigar sepse, insulinoma, hepatopatia, intoxicação, insulina).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Glicose 50% (0,5 g/mL):</strong> retirar <strong>0,5 mL/kg</strong> (= 0,25 g/kg) do estoque e diluir com <strong>3 partes de diluente compatível</strong> (= 1,5 mL/kg de diluente) para solução final a <strong>12,5% (volume final 2 mL/kg)</strong>; administrar IV lento em ~5–15 min.</li>
+<li><strong>Alternativa — Glicose 25%:</strong> retirar <strong>1 mL/kg</strong> + <strong>1 mL/kg de diluente</strong> (= 12,5%, volume final 2 mL/kg) IV lento.</li>
+<li><strong>Observações:</strong> <strong>NUNCA</strong> administrar glicose 25% ou 50% pura sem diluir em veia periférica. Não forçar solução oral em animal convulsionando ou sem reflexo de deglutição. Medir glicemia em 5–10 min e iniciar suporte contínuo se necessário.</li>
+</ul></div>
+            </div>
+            </div>
+              </div>
+              <div class="card-row card-row-single">
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>4.3 Choque Hipovolêmico</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Sinais de hipoperfusão (TPC prolongado, pulso fraco/filiforme, PAS &lt; 60–80 mmHg, alteração de consciência, lactato &gt; 3, oligúria &lt; 1–2 mL/kg/h).</li>
+<li><strong>Terapêutica (Prova de Carga — Bolus com reavaliação):</strong></li>
+<li><strong>Opção 1 — Cristaloide isotônico balanceado (RL ou SF):</strong></li>
+<li class='sub-li'><strong>Cães:</strong> 15–22 mL/kg IV em 15–30 min.</li>
+<li class='sub-li'><strong>Gatos / Filhotes:</strong> 5–11 mL/kg IV em 15–30 min.</li>
+<li class='sub-li'><em>(Realizar no máx. 4 bolus, reavaliando perfusão e ausculta/T-FAST após cada bolus).</em></li>
+<li><strong>Opção 2 (Uso específico: trauma craniano, cão grande) — Salina Hipertônica 7,5%:</strong></li>
+<li class='sub-li'><strong>Cães:</strong> 4–5 mL/kg IV em 5–10 min. <strong>Gatos:</strong> 2–4 mL/kg IV em 5–10 min (seguir com cristaloide; contraindicada em desidratação/hipernatremia).</li>
+<li><strong>Observações:</strong> Não aplicar automaticamente em cardiopatas, edema pulmonar ou anúria. Desligar/reprogramar a bomba após o volume do bolus para não manter taxa de ressuscitação como manutenção.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row-wide">
+            <div class="card card-green card-wide">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>4.4 Cetoacidose Diabética (CAD)</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Hiperglicemia + cetose (BHB &gt; 3,8 mmol/L cães; &gt; 2,4 mmol/L gatos) + acidose metabólica (desidratação, vômitos, diarreia, hálito cetônico, torpor/coma). Base Excess ≥ -16 indica pior prognóstico.</li>
+<li><strong>Terapêutica (4 Etapas sequenciais):</strong></li>
+</ul>
+<ol>
+<li><strong>Desidratação:</strong> Prova de carga (10 mL/kg/20 min ou 30–60 mL/kg/h por 2h conforme comorbidades) → manutenção + desidratação com RL por ≥ 24h.</li>
+<li><strong>Eletrólitos (após prova de carga e com hemogasometria):</strong></li>
+</ol>
+<ul>
+<li><strong>Potássio (KCl 19,1% = 2,56 mEq/mL em 1 L de fluido):</strong> K &gt; 5,5 (não suplementar); 4,0–5,0 (20–30 mEq/L); 3,5–4,0 (30–40 mEq/L); 3,0–3,5 (40–50 mEq/L); 2,5–3,0 (50–60 mEq/L); 2,0–2,5 (60–80 mEq/L); &lt; 2,0 (80 mEq/L).</li>
+<li><strong>Fósforo (se &lt; 1 mg/dL cães ou &lt; 1,6 mg/dL gatos):</strong> 0,03–0,1 mmol/kg/h diluído em NaCl.</li>
+</ul>
+<ol>
+<li><strong>Suporte:</strong> Antieméticos (Cerenia, Ondansetrona, Metoclopramida), Protetor (Omeprazol, Cimetidina), Analgésicos (Dipirona, Buscopan, Tramal), Probiótico e nutrição diabética.</li>
+<li><strong>Insulinoterapia (SOMENTE após prova de carga e correção de K+):</strong></li>
+</ol>
+<ul>
+<li><strong>Insulina Regular (CRI):</strong> <strong>Cães 2,2 UI/kg</strong> | <strong>Gatos 1,1 UI/kg</strong> em 250 mL de SF (desprezar 50 mL para saturar o equipo; usar acesso exclusivo).</li>
+<li><strong>Taxa pela glicemia (monitorar q1–2h; queda máx. 50–70 mg/dL/h, nunca &gt; 100 mg/dL/h):</strong></li>
+<li>Glicemia &gt; 250 mg/dL: SF + Insulina a <strong>10 mL/h</strong>.</li>
+<li>Glicemia 200–250 mg/dL: SF + Insulina + Glicose 2,5% a <strong>7 mL/h</strong>.</li>
+<li>Glicemia 100–200 mg/dL: SF + Insulina + Glicose 2,5% a <strong>5 mL/h</strong>.</li>
+<li>Glicemia &lt; 100 mg/dL: <strong>interromper insulina</strong>, manter SF/RL + Glicose 5%.</li>
+<li>Após estabilização: passar para <strong>Insulina NPH</strong> (0,5–1 UI/kg cães; 1–2 UI/animal gatos).</li>
+</ul></div>
+            </div>
+            </div><div class="card-row">
+            <div class="card card-pink">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>4.5 Trauma Crânio-Encefálico (TCE)</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Trauma com alteração neurológica / risco de hipertensão intracraniana (HIC). Objetivo: prevenir lesões secundárias e manter perfusão cerebral.</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Prioridade 1 (CAB):</strong> Circulação / vias aéreas / respiração; fluidoterapia (prova de carga se choque) ± vasoativos; monitorar PAS, TPC, FC; T-FAST/US-FAST; <strong>O2 (&quot;na dúvida, suplementar&quot;)</strong>.</li>
+<li><strong>Prioridade 2:</strong></li>
+<li class='sub-li'>Elevação da cabeça a <strong>30°</strong> (sem comprimir jugulares).</li>
+<li class='sub-li'><strong>Analgesia:</strong> Opioides em <strong>infusão contínua</strong> (preferir CRI a bolus). <strong>AINEs e corticoides contraindicados.</strong></li>
+<li class='sub-li'><strong>Se Glasgow &lt; 8, sinais de HIC (Cushing, anisocoria/midríase, decerebração) ou piora neurológica:</strong> <strong>Manitol</strong> ± <strong>Furosemida 0,7 mg/kg após 15 min</strong> (manitol é contraindicado em hipovolemia — substituir por <strong>Salina Hipertônica 7,5%</strong>).</li>
+<li class='sub-li'>Manter normotermia; nutrição precoce (NER — sonda nasoesofágica); terapia anticonvulsivante (barbitúrico/propofol CRI/opioides CRI se excitado/refratário).</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>4.6 Intoxicação por Chocolate</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Ingestão recente ou sinais de toxicose por metilxantinas (vômito, agitação, taquicardia/taquiarritmia, tremores, convulsões).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Êmese (só se ingestão recente, assintomático e sem alteração neurológica):</strong> <strong>Apomorfina</strong> 0,03 mg/kg IV ou 0,04 mg/kg IM (<strong>só cães</strong>; não usar água oxigenada).</li>
+<li><strong>Carvão ativado (uso hospitalar selecionado):</strong> 1–2 g/kg VO (doses repetidas 0,5–1 g/kg q4–6h pela recirculação entero-hepática; <strong>não</strong> usar se vômito persistente, alteração neurológica, risco de aspiração, desidratação ou obstrução; monitorar Na+).</li>
+<li><strong>Vômitos:</strong> Maropitant 1 mg/kg SC ou Ondansetrona.</li>
+<li><strong>Convulsões:</strong> Diazepam 0,5 mg/kg IV lento ou Midazolam 0,2 mg/kg.</li>
+<li><strong>Taquiarritmia confirmada no ECG:</strong> <strong>Esmolol</strong> 0,25–0,5 mg/kg IV lento, seguido de 25–200 mcg/kg/min CRI (com ECG e PA monitorados).</li>
+<li><strong>Observações:</strong> Dexmedetomidina e xilazina não entram no protocolo (bradicardia/instabilidade).</li>
+</ul></div>
+            </div>
+            </div><div class="card-row">
+            <div class="card card-review-red">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>4.7 Intoxicação por Rodenticida Anticoagulante</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Ingestão confirmada/suspeita de rodenticida <strong>anticoagulante</strong> (diferenciar de brometalina, colecalciferol, fosfetos e clandestinos).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Fitomenadiona (Vitamina K1 — antídoto específico):</strong> <strong>2,5 mg/kg VO a cada 12h por 28 dias</strong> (apresentação 10 mg/mL = 0,25 mL/kg).</li>
+<li><strong>Se sangramento ativo:</strong> internação, O2 e <strong>hemoderivados</strong> (K1 não corrige imediatamente fatores já consumidos). Se não tolerar VO, usar K1 injetável hospitalar (evitar IV por reação anafilactoide).</li>
+<li><strong>Observações:</strong> <strong>Vitamina K3 NÃO substitui a K1.</strong> Controlar Tempo de Protrombina (TP) 48–72h após a última dose.</li>
+</ul></div>
+            </div>
+            
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>4.8 Tríade Neonatal</span></div>
+              <div class="card-body"><ul>
+<li><strong>Caso clínico:</strong> Filhote (cão ou gato) com <strong>hipotermia + hipoglicemia + desidratação</strong> (dosar glicemia, hemograma, descartar virais).</li>
+<li><strong>Terapêutica:</strong></li>
+<li><strong>Internação imediata:</strong> aquecer gradualmente o paciente + administrar glicose (diluída) + reposição hídrica IV + alimentação assistida (sonda nasogástrica se necessário) + suporte.</li>
+<li><strong>Observações:</strong> Cuidado com tramadol, buscopan e dipirona em dose alta e/ou IV (risco de hipotensão grave).</li>
+</ul></div>
+            </div>
+            </div>
+            </section>
+            
+            <section id="sec-farmacos" class="sheet page-break">
+              <div class="sec-header-wrap">
+                <div class="banner-title"><div class="banner-kicker">GUIA PRÁTICO · PLANTÃO VETERINÁRIO</div><h2>5. Fármacos e Doses</h2></div>
+                
+                <div class="card-row-wide">
+            <div class="card card-pink card-wide">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>5.1 Drogas de Emergência e Vasoativos</span></div>
+              <div class="card-body"><table><thead><tr><th>Fármaco</th><th>Dose Cães</th><th>Dose Gatos</th><th>Via / Observações</th></tr></thead><tbody>
+<tr><td><strong>Atropina</strong></td><td>0,02–0,04 mg/kg</td><td>0,02–0,04 mg/kg</td><td>IV / IM / SC (0,044 mg/kg SC antes de Imizol)</td></tr>
+<tr><td><strong>Adrenalina</strong></td><td>0,01–0,1 mg/kg</td><td>0,01–0,1 mg/kg</td><td>IV / IT (RCP)</td></tr>
+<tr><td><strong>Diazepam</strong></td><td>0,5–1 mg/kg</td><td>0,5–1 mg/kg</td><td>IV lento (emergência); 1–2 mg/kg (0,2–0,4 mL/kg) com cânula em Intranasal e Intrarretal (no gato preferir midazolam IM/IN)</td></tr>
+<tr><td><strong>Midazolam</strong></td><td>0,1–0,3 mg/kg</td><td>0,1–0,3 mg/kg</td><td>IV, IM, IN. Anticonvulsivante; sem metabólitos ativos (eliminação rápida); usado na indução; <strong>não usar em filhotes e cirurgias curtas</strong>. <strong>Reversor: Flumazenil.</strong></td></tr>
+<tr><td><strong>Fenobarbital</strong></td><td>2–6 mg/kg</td><td>1–5 mg/kg</td><td>IV lento / VO</td></tr>
+<tr><td><strong>Furosemida</strong></td><td>1–3 mg/kg</td><td>1–3 mg/kg</td><td>IV / IM / VO (gato manutenção: 1 mg/kg BID ou 2 mg/kg SID)</td></tr>
+<tr><td><strong>Difenidramina</strong> <em>(reação transfusional)</em></td><td>50 mg/kg <em>(conforme resumo)</em></td><td>50 mg/kg <em>(conforme resumo)</em></td><td>IV (dose de choque; suspender transfusão)</td></tr>
+<tr><td><strong>Dobutamina (CRI)</strong></td><td>5–30 mcg/kg/min</td><td>5–30 mcg/kg/min</td><td>IV contínuo. Ampola 250 mg/20 mL em 500 mL SF = 500 mcg/mL. Choque hipovolêmico/cardiogênico</td></tr>
+<tr><td><strong>Norepinefrina (CRI)</strong></td><td>0,1–2 mcg/kg/min</td><td>0,1–2 mcg/kg/min</td><td>IV contínuo (1ª escolha na <strong>sepse</strong>). Ampola 8 mg/4 mL em 250 mL SF = 32 mcg/mL (ou em 500 mL = 16 mcg/mL)</td></tr>
+</tbody></table>
+<div class='note-box'><strong>Fórmula de Infusão Contínua (CRI):</strong> Taxa (mL/h) = (Peso (kg) × Dose (mcg/kg/min) × 60) ÷ (Concentração (mcg/mL))</div></div>
+            </div>
+            </div>
+              </div>
+              <div class="card-row-wide">
+            <div class="card card-green card-wide">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>5.2 Analgésicos (Não Anestésicos)</span></div>
+              <div class="card-body"><table><thead><tr><th>Fármaco</th><th>Dose Cães</th><th>Dose Gatos</th><th>Como Usar / Observações</th></tr></thead><tbody>
+<tr><td><strong>Dipirona</strong></td><td>25 mg/kg (SC e IV)</td><td>12,5 mg/kg (SC)</td><td>IV lento (risco de hipotensão) / SC / VO</td></tr>
+<tr><td><strong>Tramadol (Tramal)</strong></td><td>2–4 mg/kg</td><td>1–2 mg/kg</td><td>Evidência fraca isolado em cães; cuidado em neonatos</td></tr>
+</tbody></table></div>
+            </div>
+            </div><div class="card-row-wide">
+            <div class="card card-pink card-wide">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>5.3 Corticoides e Anti-histamínicos</span></div>
+              <div class="card-body"><table><thead><tr><th>Fármaco</th><th>Dose Cães</th><th>Dose Gatos</th><th>Observações</th></tr></thead><tbody>
+<tr><td><strong>Dexametasona</strong></td><td>Choque: 4–8 mg/kg · Anti-inflamatório: <strong>0,1–0,3 mg/kg</strong> · Imunossupressor: 0,2–0,5 mg/kg</td><td>Choque: 4–8 mg/kg · Anti-inflamatório: <strong>0,1–0,3 mg/kg</strong> · Imunossupressor: 0,2–0,5 mg/kg</td><td>Concentração: <strong>2 mg/mL</strong>. Máximo <strong>0,5 mL/animal</strong>. Inibe eixo HPA por ≥ 24h; evitar uso rotineiro</td></tr>
+<tr><td><strong>Hidrocortisona</strong></td><td>Sepse: 5–10 mg/kg · Choque/Anti-histamínico: 50–150 mg/kg</td><td>Sepse: 5–10 mg/kg · Choque/Anti-histamínico: 50–150 mg/kg</td><td>Potência mais leve</td></tr>
+<tr><td><strong>Prometazina</strong></td><td>0,2–0,4 mg/kg</td><td>0,2–0,4 mg/kg</td><td>Anti-histamínico</td></tr>
+</tbody></table></div>
+            </div>
+            </div><div class="card-row-wide">
+            <div class="card card-green card-wide">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>5.4 Antieméticos, Protetores Gástricos, Protetores Hepáticos e Quimioterapia (Suporte)</span></div>
+              <div class="card-body"><table><thead><tr><th>Fármaco</th><th>Dose</th><th>Observações</th></tr></thead><tbody>
+<tr><td><strong>Metoclopramida (Plasil)</strong></td><td>0,2–0,5 mg/kg</td><td>Contraindicado em obstrução; baixa eficácia em gatos</td></tr>
+<tr><td><strong>Maropitant (Cerênia)</strong></td><td><strong>0,1 mL/kg</strong> (SC e IV)</td><td>Cautela em hepatopatia</td></tr>
+<tr><td><strong>Ondansetrona</strong></td><td><strong>0,5 mg/kg</strong> (concentração <strong>2 mg/mL</strong>) | <strong>Quimioterapia: 1 mg/kg</strong></td><td>VO q8–12h / IV lento; não associar a opioide/antidepressivo</td></tr>
+<tr><td><strong>Omeprazol</strong></td><td><strong>0,7–1,5 mg/kg</strong> (concentração <strong>4 mg/mL</strong>) | <strong>Quimioterapia: 1 mg/kg</strong></td><td>Desmame gradual se uso &gt; 1 semana; reduz absorção de doxi/quinolona/azol</td></tr>
+<tr><td><strong>Ursacol (Ác. Ursodesoxicólico)</strong></td><td>10–15 mg/kg</td><td>Protetor hepático</td></tr>
+<tr><td><strong>Silimarina</strong></td><td>20–50 mg/kg</td><td>Protetor hepático</td></tr>
+</tbody></table></div>
+            </div>
+            </div><div class="card-row-wide">
+            <div class="card card-pink card-wide">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>5.5 Antibióticos e Outros (Referência Geral)</span></div>
+              <div class="card-body"><table><thead><tr><th>Fármaco</th><th>Dose</th><th>Observações</th></tr></thead><tbody>
+<tr><td><strong>Cefalotina</strong></td><td>20–30 mg/kg</td><td>IV</td></tr>
+<tr><td><strong>Cefazolina</strong></td><td>20–30 mg/kg</td><td>IV</td></tr>
+<tr><td><strong>Ceftriaxona</strong></td><td>25–50 mg/kg</td><td>IV / SC</td></tr>
+<tr><td><strong>Ceftiofur</strong></td><td>4,4 mg/kg</td><td>—</td></tr>
+<tr><td><strong>Ampicilina + Sulbactam</strong></td><td>10–20 mg/kg</td><td>IV</td></tr>
+<tr><td><strong>Amoxicilina</strong></td><td>10–30 mg/kg</td><td>SC / VO</td></tr>
+<tr><td><strong>Agemoxi</strong></td><td>0,1 mL/kg</td><td>SC</td></tr>
+<tr><td><strong>Amoxicilina + Clavulanato</strong></td><td>12,5–20 mg/kg <em>(até 25 mg/kg)</em></td><td>VO</td></tr>
+<tr><td><strong>Doxiciclina</strong></td><td>5 mg/kg</td><td>SC / VO (dar com água/alimento em gatos)</td></tr>
+<tr><td><strong>Enrofloxacina</strong></td><td>Cães: 10 mg/kg | Gatos: 2,5 mg/kg BID ou 5 mg/kg SID</td><td>Risco de cegueira retiniana em gatos; não associar a sucralfato/omeprazol</td></tr>
+<tr><td><strong>Gentamicina</strong></td><td>2–4 mg/kg</td><td>Evitar em insuficiência renal</td></tr>
+<tr><td><strong>Imipeném</strong></td><td>3–10 mg/kg</td><td>SC / IV (reserva hospitalar)</td></tr>
+<tr><td><strong>Metronidazol</strong></td><td>30–40 mg/kg <em>(ver doses específicas em Giardia/FIV/PIF)</em></td><td>Sempre evitar se possível. Disbiose prolongada; neurotoxicidade</td></tr>
+<tr><td><strong>Sulfadiazina</strong></td><td>35 mg/kg</td><td>—</td></tr>
+<tr><td><strong>Sulfa + Trimetoprima</strong></td><td>15–30 mg/kg</td><td>Bactericida; não realizar em Dobermann; cuidado em KCS</td></tr>
+<tr><td><strong>Beniv</strong></td><td>20 mg/kg <em>(conc. 400 mg)</em></td><td>—</td></tr>
+</tbody></table></div>
+            </div>
+            </div><div class="card-row card-row-single">
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>5.6 Fármacos com Ajuste Especial em Gatos (Vias Alternativas)</span></div>
+              <div class="card-body"><ul>
+<li><strong>Carprofeno:</strong> 0,5–1,1 mg/kg a cada <strong>48h</strong> (dose única ou intervalo estendido).</li>
+<li><strong>Ácido Acetilsalicílico (Salicilatos):</strong> 30 mg a cada <strong>72h</strong> (ou 48–72h em risco de trombose).</li>
+<li><strong>Digoxina:</strong> ajuste de intervalo a cada <strong>48h</strong>.</li>
+<li><strong>Cloranfenicol:</strong> baixa dose e intervalo <strong>BID</strong>.</li>
+<li><strong>Meloxicam:</strong> 0,05 mg/kg (particularidades felinas) ou 0,1 mg/kg/dia máx. 4 dias conforme bula do Maxicam 0,5 mg.</li>
+</ul></div>
+            </div>
+            </div><div class="card-row-wide">
+            <div class="card card-pink card-wide">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>5.7 Reposições Eletrolíticas e Fórmulas Rápidas de Plantão</span></div>
+              <div class="card-body"><ul>
+<li class='highlight-large'><strong>Reposições:</strong></li>
+<li><strong>Reposição de Potássio (KCl 19,1%):</strong> Taxa máxima de infusão = <strong>0,5 mEq/kg/h</strong> (1 mL KCl 19,1% = 2,56 mEq).</li>
+<li><strong>Reposição de Bicarbonato (HCO₃⁻):</strong> Volume (mL) = 0,3 × Peso (kg) × (19 - HCO₃ atual). Administrar <strong>apenas metade do volume em 6 horas</strong> (descontando esse volume da fluidoterapia das 6h).</li>
+<li><strong>Reposição de Cálcio:</strong> 0,5–1 mL/kg diluído, IV em 30 minutos (monitorar ECG).</li>
+<li class='highlight-large'><strong>Valores de Referência:</strong></li>
+<li><strong>PAS:</strong> Hipotenso &lt; 90 mmHg | Normotenso 100–139 | Pré-hipertenso 140–159 | Hipertenso 160–179 | Severa &gt; 180 mmHg.</li>
+<li><strong>Glicemia:</strong> Cães 60–120 mg/dL | Gatos 60–180 mg/dL.</li>
+<li><strong>Débito Urinário (DU):</strong> 1–2 mL/kg/h (mL / kg / horas).</li>
+<li class='highlight-large'><strong>Fluidoterapia:</strong></li>
+<li><strong>Manutenção:</strong> Cão = (Peso⁰·⁷⁵ × 132) / 24 h | Gato/Filhote/Cardiopata = (Peso⁰·⁷⁵ × 80) / 24 h <em>(em gatos internados não ultrapassar 3 mL/kg/h salvo choque)</em>.</li>
+<li><strong>Reposição:</strong> %\text{ Desidratação) × Peso × 10 (leve: repor em 24h; moderada/importante: 6–8h).</li>
+<li><strong>Nutrição (NER):</strong> Peso ideal⁰·⁷⁵ × 70 = kcal/dia (se anorexia &gt; 2 dias: 25% D1 → 50% D2 → 75% D3 → 100% D4; fracionar em 6×/dia, máx. 10 mL/kg por tomada, lavar sonda com 5 mL água).</li>
+<li class='highlight-large'><strong>Transfusão Sanguínea:</strong></li>
+<li><strong>Sangue Total (mL):</strong> (Peso × n × (Ht desejado - Ht receptor)) ÷ (Ht doador) (n = 90 cães; n = 70 gatos). Meta pós-transfusional: Ht 25–30% (cães) | 15–20% (gatos).</li>
+<li><strong>Concentrado de Hemácias:</strong> metade do volume do sangue total (10 mL/kg eleva Ht em 10%; adicionar 250 mL SF na bolsa).</li>
+<li><strong>Plasma fresco/congelado:</strong> 6–10 mL/kg | <strong>Crioprecipitado:</strong> 12–20 mL/kg | <strong>PRP:</strong> 5 mL/kg.</li>
+<li><strong>Velocidade:</strong> 0,25–0,5 mL/kg/h nos primeiros 30 min (monitorar a cada 5 min); se sem reação, 5–10 mL/kg/h (até 20 mL/kg/h se não cardiopata/nefropata/hipertenso).</li>
+</ul></div>
+            </div>
+            </div>
+            </section>
+            
+            <section id="sec-chat-anestesia" class="sheet page-break">
+              <div class="sec-header-wrap">
+                <div class="banner-title"><div class="banner-kicker">GUIA PRÁTICO · PLANTÃO VETERINÁRIO</div><h2>6. Anestesia e Ventilação Respiratória</h2></div>
+                <div class="intro-text"><div class='note-box'><strong>Sonda endotraqueal:</strong> Número = √(Peso (kg) × 4) (focinho longo aumenta um número; braquicefálico diminui um número).</div></div>
+                <div class="card-row-wide">
+            <div class="card card-pink card-wide">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>6.1 Anestesia — MPA (Medicação Pré-Anestésica)</span></div>
+              <div class="card-body"><table><thead><tr><th>Grupo / Fármaco</th><th>Dose Cães</th><th>Dose Gatos</th><th>Como Usar / Observações</th></tr></thead><tbody>
+<tr><td><strong>Acepromazina (Acepran)</strong></td><td>0,01–0,05 mg/kg <em>(usual 0,02 mg/kg; conc. 0,2% e 2%)</em></td><td>0,01–0,1 mg/kg <em>(seguro 0,05 mg/kg)</em></td><td>Vasodilatação, queda de pressão, <strong>contraindicado ao renal</strong>; sequestro de plaquetas (<strong>não usar em trombocitopenia</strong>) e hemácias (<strong>não usar em Ht baixo/anemia</strong>).</td></tr>
+<tr><td><strong>Diazepam</strong></td><td>0,5–1 mg/kg</td><td>0,5–1 mg/kg</td><td>IV, IN e intrarretal. Anticonvulsivante; <strong>não usar em hepatopatas</strong> (metabólitos ativos, demora para ser eliminado). <strong>Reversor: Flumazenil.</strong></td></tr>
+<tr><td><strong>Midazolam</strong></td><td>0,1–0,3 mg/kg</td><td>0,1–0,3 mg/kg</td><td>IV, IM, IN. Anticonvulsivante; sem metabólitos ativos (eliminação rápida); usado na indução; <strong>não usar em filhotes e cirurgias curtas</strong>. <strong>Reversor: Flumazenil.</strong></td></tr>
+<tr><td><strong>Xilazina</strong></td><td>0,5–1 mg/kg (IV) / 1–2 mg/kg (IM)</td><td>0,5–1 mg/kg (IV) / 1–2 mg/kg (IM)</td><td>IM, usado em animais mais agressivos. Hipertensão e vai rápido para hipotensão.</td></tr>
+<tr><td><strong>Dexmedetomidina</strong></td><td>2–3 mcg/kg</td><td>2–3 mcg/kg</td><td>Vasoconstrição e bradicardia; reduz excesso de noradrenalina; <strong>não usar em filhotes e cardiopatas</strong>; evitar em hipertensão. <strong>Reversor: Atipamezol.</strong></td></tr>
+<tr><td><strong>Escopolamina (Buscopan)</strong></td><td>IV lento diluído</td><td><strong>NÃO fazer em gato</strong></td><td>Taquicardia (menos impactante que atropina); melhora sialorreia. Interfere no cálcio sérico de gato (hiper ou hipo), podendo ter morte súbita.</td></tr>
+<tr><td><strong>Atropina</strong></td><td>0,02–0,04 mg/kg</td><td>0,02–0,04 mg/kg</td><td>Dose baixa (0,01 mg) causa bradicardia; liberado em gatos e cães.</td></tr>
+</tbody></table></div>
+            </div>
+            </div>
+              </div>
+              <div class="card-row-wide">
+            <div class="card card-green card-wide">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>6.2 Anestesia — Opioides e Reversor</span></div>
+              <div class="card-body"><table><thead><tr><th>Fármaco</th><th>Dose Cães</th><th>Dose Gatos</th><th>Como Usar / Observações</th></tr></thead><tbody>
+<tr><td><strong>Butorfanol</strong></td><td>0,2–0,4 mg/kg</td><td>0,2–0,4 mg/kg</td><td>IM, IV. Seguro cardiovascular, boa sedação, analgesia fraca; age por <strong>2–4 horas</strong>; agonista-antagonista (<strong>não consegue colocar outro opioide</strong>); pode associar com dexmedetomidina.</td></tr>
+<tr><td><strong>Morfina</strong></td><td>0,1–0,2 mg <em>(ou 0,5–1 mg/kg)</em></td><td>0,05–0,1 mg/kg <em>(ou 0,1–0,2 mg)</em></td><td>IM, Epidural, MLK (evitar bolus IV rápido). Libera histamina (<strong>não usar em mastocitoma e alérgicos</strong>); <strong>pode usar em cardiopata importante</strong>.</td></tr>
+<tr><td><strong>Buprenorfina</strong></td><td>0,01–0,03 mg/kg</td><td>0,01–0,03 mg/kg <em>(0,02 OTM)</em></td><td>IM, IV. Maior uso em gatos (morfina não é bem metabolizada); induz menos vômito e libera menos histamina.</td></tr>
+<tr><td><strong>Metadona</strong></td><td>0,2–0,5 mg/kg</td><td>Até 0,2 mg/kg</td><td>IM. Mais forte que morfina; menos histamina/vômito; salivação, bradicardia e vasoconstrição discretas; <strong>não usar em cardiopatias importantes</strong>; liga-se ao receptor de dor e antagoniza NMDA.</td></tr>
+<tr><td><strong>Fentanil</strong></td><td>2–5 mcg/kg</td><td>2–5 mcg/kg</td><td>IV (bolus / CRI). 100× mais forte que morfina; doenças com controle álgico maior (órgãos viscerais).</td></tr>
+<tr><td><strong>Remifentanil</strong></td><td>Infusão contínua</td><td>Infusão contínua</td><td>IV. Ação rápida e sai rápido; mais potente que fentanil; causa maior bradicardia; tende a reduzir saturação e aumenta CO₂ (hipercapnia).</td></tr>
+<tr><td><strong>Naloxona</strong> <em>(reversor opioide)</em></td><td>0,01–0,04 mg/kg</td><td>0,01–0,04 mg/kg</td><td>IV, IM. <strong>Em gatos:</strong> reverte metade da dose → aplica <strong>1/4 IV e 1/4 IM</strong>.</td></tr>
+</tbody></table></div>
+            </div>
+            </div><div class="card-row-wide">
+            <div class="card card-pink card-wide">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>6.3 Anestesia — Indução e Anestésicos Locais</span></div>
+              <div class="card-body"><table><thead><tr><th>Fármaco</th><th>Dose Cães</th><th>Dose Gatos</th><th>Como Usar / Observações</th></tr></thead><tbody>
+<tr><td><strong>Propofol</strong></td><td>1 / 3 / 5 / 8 mg/kg <em>(CRI 0,1 mg/kg/min)</em></td><td>1 / 3 / 5 / 8 mg/kg <em>(CRI 0,1 mg/kg/min)</em></td><td><strong>1:</strong> sedação rápida | <strong>3:</strong> + MPA e coindutor | <strong>5:</strong> + MPA ou coindutor | <strong>8:</strong> sozinho. <strong>Injetar em 3 min</strong> (rápido cai / devagar excita). Apneia, bradicardia, hipotensão; atração por gordura; metabolização hepática.</td></tr>
+<tr><td><strong>Cetamina</strong></td><td>1–3 mg/kg <em>(analgesia)</em> / 3–10 mg/kg <em>(dissociação)</em></td><td>1–3 mg/kg <em>(analgesia)</em> / 3–10 mg/kg <em>(dissociação)</em></td><td>Ação em NMDA; rigidez muscular e <strong>aumenta PIC</strong>. Analgesia em dor neuropática (membro fantasma, neuralgia de trigêmeo).</td></tr>
+<tr><td><strong>Etomidato</strong></td><td>1 mg/kg</td><td>1 mg/kg</td><td>IV (<strong>não usar na sepse</strong> — zera o cortisol).</td></tr>
+<tr><td><strong>Bupivacaína</strong></td><td>0,2–0,5 mg/kg</td><td>0,2–0,5 mg/kg</td><td>Anestésico local.</td></tr>
+<tr><td><strong>Lidocaína</strong></td><td>0,05–0,2 mg/kg <em>(local)</em></td><td>0,05–0,2 mg/kg <em>(local)</em></td><td>Anestésico local (sem vasoconstritor se IV).</td></tr>
+</tbody></table></div>
+            </div>
+            </div><div class="card-row card-row-single">
+            <div class="card card-green">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>6.4 Ventilação Respiratória</span></div>
+              <div class="card-body"><ul>
+<li><strong>ETCO₂ vs PaCO₂:</strong> ETCO₂ (CO₂ pela boca — estimativa: <strong>35–45</strong>); PaCO₂ (CO₂ no sangue arterial — valor real: <strong>35–45</strong>). Em choque/hipotensão o ETCO₂ pode estar bem mais baixo que PaCO₂ por diminuir perfusão pulmonar → necessita hemogasometria arterial. Tronco encefálico deprime por anestésicos → precisa ventilação mecânica.</li>
+<li><strong>Modos de Ventilação:</strong> Pressão: <strong>8–10 mmHg</strong> | Volume: <strong>6–8 mL/kg</strong>.</li>
+<li><strong>SIMV:</strong> ventila de acordo com o que o animal apresenta (ventila o que falta; desmame ou ventilação leve; sincronia por pressão ou volume).</li>
+<li><strong>VCV:</strong> controla volume, pressão varia (mais previsível).</li>
+<li><strong>PCV:</strong> controla pressão, volume varia (mais seguro para pulmão).</li>
+<li><strong>PIP (Pressão de Pico):</strong> ideal <strong>20 cmH₂O</strong> (cão inicia com <strong>10 cmH₂O</strong> e gato <strong>8 cmH₂O</strong>; quando alto tem risco de lesão pulmonar).</li>
+<li><strong>PEEP:</strong> mantém alvéolo aberto melhorando oxigenação (cuidado com hipotensão).</li>
+<li><strong>Ajustar FR pela ETCO₂:</strong> quanto mais CO₂ menor FR / quanto menos CO₂ maior FR.</li>
+</ul></div>
+            </div>
+            </div>
+            </section>
+            
+            <section id="sec-chat-estagio" class="sheet page-break">
+              <div class="sec-header-wrap">
+                <div class="banner-title"><div class="banner-kicker">GUIA PRÁTICO · PLANTÃO VETERINÁRIO</div><h2>7. Informações Importantes Extras</h2></div>
+                
+                <div class="card-row-wide">
+            <div class="card card-pink card-wide">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>Condutas e Medicações</span></div>
+              <div class="card-body"><ul>
+<li><strong>Interações proibidas: Doxiciclina e Gaviz (Omeprazol) NÃO podem fazer juntos; Tramal e Ondansetrona NÃO podem fazer juntos.</strong></li>
+<li><strong>Colesterol alto:</strong> Bezafibrato e Ezetimiba.</li>
+<li><strong>Prednisona / Prednisolona:</strong> sempre <strong>SID</strong>.</li>
+<li><strong>Dipirona:</strong> sempre <strong>SC</strong>, evitar IV porque causa hipotensão; gatos tendem a vomitar logo após administração IV. <strong>NÃO usar em leucopênicos.</strong></li>
+<li><strong>Dexametasona:</strong> 0,1–0,3 mg/kg na concentração de 2 mg/mL (lembrar que deve ser no máximo <strong>0,5 mL/animal</strong> — Dexaflan).</li>
+<li><strong>Cerênia:</strong> 0,1 mL/kg.</li>
+<li><strong>Esporotricose:</strong> realizar <strong>biópsia + cultura fúngica</strong> ou swab (secreção ou imprint) + cultura fúngica.</li>
+<li><strong>Sonda em gato:</strong> sempre prescrever cloridrato de ondansetrona BID.</li>
+<li><strong>Vimblastina:</strong> causa mielossupressão.</li>
+<li><strong>Calicivírus:</strong> Sempre observar língua do felino em caso de anorexia, calicivírus causa úlceras e perda de fenda palatina, glândulas linguais.</li>
+<li><strong>Beniv:</strong> Uso de Beniv na MPA em felinos é uma ótima escolha.</li>
+<li><strong>Buscopan em gato:</strong> <strong>NÃO pode dar</strong> — interfere no cálcio sérico de gato (hiper ou hipo), podendo ter <strong>morte súbita</strong>.</li>
+<li><strong>Cardiologia / Pressão:</strong> hipertrofia de ventrículo esquerdo = hipertensão; <strong>pré-cirúrgico:</strong> não usar medicações para pressão.</li>
+<li><strong>Sepse:</strong> cortisol zera na sepse → <strong>não pode Etomidato na sepse</strong>.</li>
+<li><strong>Dentes / Filhotes:</strong> Cinomose pode mudar a cor do dente; uso de ATB em filhotes pode causar o hipercrescimento de gengiva, cobrindo os dentes.</li>
+</ul></div>
+            </div>
+            </div>
+              </div>
+              
+            
+              <div class="merged-subsec">
+                <div class="sub-section-bar">Como Age a Dipirona no Corpo do Animal</div>
+                <div class="mindmap-grid">
+                  <div class="mm-center-pink">
+                    <div class="mm-title-pink">DIPIRONA (Metamizol)</div>
+                    <p>Analgesia e antipirese</p>
+                  </div>
+                  <div class="mm-row">
+                    <div class="mm-node mm-green">
+                      <div class="sub-pill"><span>Local de Ação: SNC</span></div>
+                      <ul>
+                        <li>Age no <strong>Sistema Nervoso Central</strong></li>
+                        <li>Tira/bloqueia a mensagem de dor que o mensageiro carrega do local até o cérebro</li>
+                        <li><em>Diferente de outros AINEs (que agem na periferia)</em></li>
+                      </ul>
+                    </div>
+                    <div class="mm-node mm-pink">
+                      <div class="sub-pill"><span>Metabolismo & Risco</span></div>
+                      <ul>
+                        <li><strong>Metabolismo:</strong> Hepático</li>
+                        <li><strong>Excreção:</strong> Renal</li>
+                        <li><strong>Efeito grave:</strong> <strong>Agranulocitose</strong> (queda dos glóbulos brancos)</li>
+                        <li><strong>NÃO usar em leucopênicos!</strong></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="mm-row">
+                    <div class="mm-node mm-pink">
+                      <div class="sub-pill"><span>Dose — CÃO</span></div>
+                      <ul>
+                        <li><strong>25 mg/kg</strong> (literatura)</li>
+                      </ul>
+                    </div>
+                    <div class="mm-node mm-green">
+                      <div class="sub-pill"><span>Dose — GATO</span></div>
+                      <ul>
+                        <li>Retardamento da glucuronidação hepática</li>
+                        <li><strong>12,5 mg/kg BID</strong> ou <strong>25 mg/kg SID</strong> (SC)</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="mm-node mm-pink">
+                    <div class="sub-pill"><span>Via de Administração</span></div>
+                    <ul>
+                      <li>Preferir via <strong>SC</strong></li>
+                      <li>IV sem diluir e rápido = <strong>HIPOTENSÃO</strong></li>
+                    </ul>
+                  </div>
+
+                  <div class="mm-divider"></div>
+
+                  <div class="mm-row-3">
+                    <div class="mm-node mm-pink">
+                      <div class="sub-pill"><span>COX-1</span></div>
+                      <p>Mantém funções fisiológicas e protege o corpo (ex.: <strong>revestimento do estômago</strong>).</p>
+                    </div>
+                    <div class="mm-node mm-green">
+                      <div class="sub-pill"><span>COX-2</span></div>
+                      <p>Relacionada à <strong>inflamação</strong>; age na <strong>periferia</strong>.</p>
+                    </div>
+                    <div class="mm-node mm-pink">
+                      <div class="sub-pill"><span>COX-3</span></div>
+                      <p>Age no <strong>hipotálamo</strong>.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            
+              <div class="merged-subsec">
+                <div class="sub-section-bar">Informações Importantes Semiológicas</div>
+                
+                <div class="card-row-wide">
+            <div class="card card-pink card-wide">
+              <div class="sub-pill"><span class="accent-dot">●</span><span>Pontos-Chave de Semiologia e Avaliação Renal</span></div>
+              <div class="card-body"><ul>
+<li><strong>Infarto em região cortical:</strong> Creatinina até <code>1,5</code> normal | Ureia <code>20–50 mg</code>.</li>
+<li><strong>Limiar Renal de Glicose:</strong> <strong>Cães ~180 mg/dL</strong> | <strong>Gatos ~280 mg/dL</strong> (acima disso ocorre glicosúria com função renal normal). Bactérias/fungos consomem glicose; se alterações no exame, pedir cultura e investigar infecção.</li>
+<li><strong>Hiperparatireoidismo Secundário Renal:</strong> ↑ fósforo liga-se ao cálcio → ↓ Ca²⁺ ionizado (hipocalcemia) → estímulo crônico da paratireoide (↑ PTH) → desmineralização óssea.</li>
+<li><strong>Ascite:</strong> refluxo sanguíneo com pressão hidrostática &gt; osmótica → extravasamento de líquido.</li>
+<li><strong>Creat alta:</strong> idoso, filhote, após esforço. <strong>Ureia alta:</strong> dieta proteica.</li>
+<li><strong>Avaliação de dano:</strong> US, RX (<strong>cálculos de cistina e urato NÃO são radiopacos</strong>), urinálise (proteinúria), função renal. Se alterado: introduzir dieta renal e repetir exame em 15 dias.</li>
+<li><strong>DRC vs LRA:</strong> Crônico = rim diminui, PA alta, anemia, perda de peso progressiva | Agudo = rim aumenta.</li>
+<li><strong>Classificação:</strong> Pré-renal (tríade felina, alta proteína) | Renal | Pós-renal (obstrução → hidronefrose). <strong>SDMA</strong> e estadiamento <strong>IRIS</strong>.</li>
+<li><strong>Vasos retos e ureia:</strong> reciclagem medular da ureia; hipertensão aumenta fluxo medular e destrói o gradiente → <strong>urina transparente</strong>.</li>
+<li><strong>Coleta:</strong> Jato livre (só para descartar infecção — negativo é confiável) | Cateterismo (<code>&gt; 100.000 UFC/mL</code>) | Cistocentese (<code>&gt; 1.000 UFC/mL</code>). Cultura+ com sinais = tratar; cultura+ sem sinais = bacteriúria subclínica (não tratar).</li>
+</ul></div>
+            </div>
+            </div>
+              </div>
+            </section>
+            
+  </main>
+</body>
+</html>
